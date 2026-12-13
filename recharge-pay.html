@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="QVM_v_vOEsFTuifoOY5SiCJKNNTaDfpsVv8YE9w39nM" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>MBBH Pay Service — Secure Recharge Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/mbbh-logo.png">
+    <link rel="apple-touch-icon" href="images/mbbh-logo.png">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --page-bg: #F3F4F6;
+            --surface: #FFFFFF;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --teal-brand: #0F766E;
+            --danger-red: #DC2626;
+            --nagad-a: #F97316;
+            --nagad-b: #EA580C;
+            --bkash-a: #E2136E;
+            --bkash-b: #C2185B;
+            --border-soft: #E5E7EB;
+        }
+        body {
+            font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+            background: var(--page-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        .pay-shell {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 14px 16px 34px;
+            box-shadow: 0 0 28px rgba(0, 0, 0, 0.08);
+        }
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .top-actions-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-refresh-status {
+            min-height: 40px;
+            padding: 7px 13px;
+            border: 1.5px solid #16A34A;
+            background: #FFFFFF;
+            color: #15803D;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-refresh-status:hover {
+            background: #F0FDF4;
+        }
+        .btn-back-dash {
+            min-height: 40px;
+            padding: 7px 12px;
+            border: 1px solid #D1D5DB;
+            background: #F9FAFB;
+            color: #374151;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .lang-mini-btn {
+            min-height: 36px;
+            padding: 5px 10px;
+            border: 1px solid #D1D5DB;
+            background: #FFFFFF;
+            color: #1F2937;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .amount-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .amount-hero {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--teal-brand);
+            letter-spacing: -0.3px;
+            line-height: 1.15;
+        }
+        .service-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #1E3A5F;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            padding: 4px 10px;
+            border-radius: 7px;
+        }
+        .service-badge-pill {
+            background: #0F766E;
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 5px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .sub-instruction {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .red-warning {
+            color: var(--danger-red);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+        .provider-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+        .provider-banner.nagad {
+            background: linear-gradient(135deg, var(--nagad-a), var(--nagad-b));
+        }
+        .provider-banner.bkash {
+            background: linear-gradient(135deg, var(--bkash-a), var(--bkash-b));
+        }
+        .provider-pill-logo {
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 5px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .provider-banner.nagad .provider-pill-logo { color: #EA580C; }
+        .provider-banner.bkash .provider-pill-logo { color: #E2136E; }
+        .provider-banner-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        .wallet-no-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 4px;
+        }
+        .wallet-no-label span {
+            color: var(--danger-red);
+        }
+        .wallet-no-instruction {
+            color: var(--danger-red);
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .number-copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border: 1.5px solid #D1D5DB;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .wallet-number-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: #374151;
+            letter-spacing: 0.7px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            user-select: all;
+        }
+        .btn-copy-icon {
+            min-width: 44px;
+            min-height: 44px;
+            border: 1px solid #D1D5DB;
+            background: #F9FAFB;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #16A34A;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+        .btn-copy-icon:hover {
+            background: #ECFDF5;
+        }
+        .copy-toast {
+            font-size: 12px;
+            font-weight: 700;
+            color: #15803D;
+            margin: -8px 0 10px;
+            min-height: 18px;
+        }
+        /* Visual App Guide Card (exact match to screenshot guide style with Send Money focus) */
+        .guide-wrapper {
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        .guide-frame {
+            border: 1px solid #D1D5DB;
+            border-radius: 10px;
+            padding: 12px;
+            background: #FAFAFA;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .guide-tile {
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            opacity: 0.48;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 76px;
+        }
+        .guide-tile.highlight {
+            opacity: 1;
+            border: 2.5px solid #DC2626;
+            background: #FFF7ED;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+            position: relative;
+        }
+        .guide-tile.highlight.bkash-tile {
+            background: #FDF2F8;
+        }
+        .guide-tile-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .guide-tile.highlight .guide-tile-icon {
+            color: #FFFFFF;
+        }
+        .guide-tile-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #374151;
+            line-height: 1.2;
+        }
+        .guide-tile.highlight .guide-tile-label {
+            color: #B91C1C;
+            font-weight: 800;
+        }
+        .tap-enlarge-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            font-size: 12px;
+            color: #6B7280;
+            font-weight: 600;
+        }
+        /* TrxID Input Section */
+        .trx-label {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .trx-label span {
+            color: var(--danger-red);
+        }
+        .trx-input {
+            width: 100%;
+            min-height: 48px;
+            border: 1.5px solid #F87171;
+            border-radius: 8px;
+            background: #FFFFFF;
+            padding: 10px 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .trx-input::placeholder {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            color: #9CA3AF;
+            text-transform: none;
+        }
+        .trx-input:focus {
+            border-color: #DC2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+        .btn-confirm-trx {
+            width: 100%;
+            min-height: 48px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            margin-bottom: 14px;
+        }
+        .btn-confirm-trx:disabled {
+            background: #E5E7EB;
+            color: #9CA3AF;
+            cursor: not-allowed;
+        }
+        .btn-confirm-trx.ready-nagad {
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(234, 88, 12, 0.28);
+        }
+        .btn-confirm-trx.ready-bkash {
+            background: linear-gradient(135deg, #E2136E, #C2185B);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(226, 19, 110, 0.28);
+        }
+        .status-alert {
+            display: none;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .status-alert.show { display: block; }
+        .status-alert.success {
+            background: #ECFDF5;
+            border: 1.5px solid #10B981;
+            color: #065F46;
+        }
+        .status-alert.error {
+            background: #FEF2F2;
+            border: 1.5px solid #EF4444;
+            color: #991B1B;
+        }
+        .status-alert.info {
+            background: #EFF6FF;
+            border: 1.5px solid #3B82F6;
+            color: #1E40AF;
+        }
+        .warning-footer {
+            border-top: 1px solid #E5E7EB;
+            padding-top: 12px;
+        }
+        .warning-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+        .warning-red-line {
+            color: var(--danger-red);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .warning-note {
+            color: #6B7280;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .recent-status-box {
+            display: none;
+            margin-bottom: 12px;
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+        }
+        .recent-status-box.show { display: block; }
+        .zoom-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .zoom-backdrop.open { display: flex; }
+        .zoom-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            max-width: 440px;
+            width: 100%;
+            padding: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <main class="pay-shell">
+        <div class="top-bar">
+            <div class="top-actions-left">
+                <a href="dashboard.html?tab=wallet" class="btn-back-dash" id="btn-back-wallet" data-bn="← ফিরে যান" data-en="← Back">← ফিরে যান</a>
+                <button type="button" class="btn-refresh-status" id="btn-refresh-status" onclick="refreshRechargeStatus()" data-bn="স্ট্যাটাস রিফ্রেশ করুন" data-en="Refresh Status">স্ট্যাটাস রিফ্রেশ করুন</button>
+            </div>
+            <button type="button" id="lang-toggle-btn" class="lang-mini-btn" onclick="MBBH_I18N.toggle()">🇬🇧 English</button>
+        </div>
+
+        <div id="recent-status-box" class="recent-status-box"></div>
+        <div id="checkout-alert" class="status-alert" role="alert"></div>
+
+        <div class="amount-header-row">
+            <div id="pay-amount-hero" class="amount-hero">BDT ১,২০০</div>
+            <div class="service-badge"><span class="service-badge-pill">PAY</span><span>SERVICE</span></div>
+        </div>
+        <div id="pay-sub-rule" class="sub-instruction">কম বা বেশি সেন্ড মানি করবেন না</div>
+        <div id="pay-red-warning" class="red-warning">আপনি যদি টাকার পরিমাণ পরিবর্তন করেন (BDT ১,২০০), আপনি ক্রেডিট পেতে সক্ষম হবেন না।</div>
+
+        <div id="provider-banner" class="provider-banner nagad">
+            <div id="provider-pill" class="provider-pill-logo">নগদ</div>
+            <div id="provider-title" class="provider-banner-title">NAGAD Deposit</div>
+        </div>
+
+        <div class="wallet-no-label">Wallet No <span>*</span></div>
+        <div id="wallet-no-instruction" class="wallet-no-instruction">এই নগদ পার্সোনাল অ্যাকাউন্টে অর্থ প্রদান করতে সেন্ড মানি ব্যবহার করুন</div>
+
+        <div class="number-copy-box">
+            <span id="official-pay-number" class="wallet-number-text">01336656008</span>
+            <button type="button" id="btn-copy-number" class="btn-copy-icon" onclick="copyOfficialNumber()" aria-label="Copy wallet number" title="Copy">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="copy-toast" class="copy-toast"></div>
+
+        <div class="guide-wrapper" onclick="openZoomModal()" role="button" tabindex="0" aria-label="Enlarge payment guide">
+            <div class="guide-frame">
+                <div id="guide-grid" class="guide-grid"></div>
+            </div>
+            <div class="tap-enlarge-row">
+                <span id="tap-enlarge-text">ছবিতে ট্যাপ করে বড় করুন</span>
+                <span>🔍</span>
+            </div>
+        </div>
+
+        <form onsubmit="submitPaymentTrx(event)">
+            <label for="trx-input" id="trx-label" class="trx-label">
+                সেন্ড মানি এর TrxID নাম্বারটি লিখুন <span>(প্রয়োজন)</span>
+            </label>
+            <input
+                id="trx-input"
+                type="text"
+                minlength="8"
+                maxlength="24"
+                class="trx-input"
+                placeholder="TrxID অবশ্যই পূরণ করতে হবে!"
+                oninput="onTrxInput(this)"
+                autocomplete="off"
+                required
+            >
+            <button type="submit" id="btn-confirm-trx" class="btn-confirm-trx" disabled>নিশ্চিত</button>
+        </form>
+
+        <div id="post-success-actions" style="display:none; margin-bottom:14px;">
+            <a href="dashboard.html?tab=wallet" class="btn-back-dash" style="width:100%; justify-content:center; min-height:44px; background:#0F766E; color:#FFFFFF; border-color:#0F766E;" data-bn="ওয়ালেট ও লেনদেন ইতিহাসে ফিরে যান" data-en="Return to Wallet & Ledger">ওয়ালেট ও লেনদেন ইতিহাসে ফিরে যান</a>
+        </div>
+
+        <div class="warning-footer">
+            <div id="warning-title" class="warning-title">সতর্কতা:</div>
+            <div id="warning-red-line" class="warning-red-line">লেনদেন আইডি সঠিকভাবে পূরণ করতে হবে, অন্যথায় স্কোর ব্যর্থ হবে !</div>
+            <div id="warning-note" class="warning-note"></div>
+        </div>
+    </main>
+
+    <!-- ZOOM MODAL FOR GUIDE -->
+    <div id="guide-zoom-modal" class="zoom-backdrop" onclick="if (event.target === this) closeZoomModal()">
+        <div class="zoom-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong id="zoom-modal-title" style="font-size:15px;">সেন্ড মানি গাইড</strong>
+                <button type="button" onclick="closeZoomModal()" style="min-width:36px; min-height:36px; border:1px solid #D1D5DB; border-radius:8px; background:#F9FAFB; font-weight:800; cursor:pointer;">✕</button>
+            </div>
+            <div class="guide-frame" style="margin-bottom:10px;">
+                <div id="zoom-guide-grid" class="guide-grid"></div>
+            </div>
+            <div id="zoom-modal-caption" style="font-size:12.5px; color:#DC2626; font-weight:700; text-align:center;"></div>
+        </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const DEFAULT_NUMBERS = {
+            bKash: '01349988959',
+            Nagad: '01336656008'
+        };
+
+        let payMethod = 'Nagad';
+        let payAmount = 1200;
+        let payNumbers = { ...DEFAULT_NUMBERS };
+        let isSubmitting = false;
+
+        function toBnDigits(str) {
+            const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+            return String(str).replace(/\d/g, (d) => map[d] || d);
+        }
+
+        function formatAmountLocalized(amount) {
+            const formatted = Number(amount || 0).toLocaleString('en-US');
+            return MBBH_I18N.getLang() === 'en' ? formatted : toBnDigits(formatted);
+        }
+
+        function parseQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            const rawMethod = (params.get('method') || 'Nagad').trim().toLowerCase();
+            payMethod = rawMethod === 'bkash' ? 'bKash' : 'Nagad';
+
+            const rawAmt = Math.floor(Number(params.get('amount') || 1200));
+            if (Number.isFinite(rawAmt) && rawAmt >= 850 && rawAmt <= 2500000) {
+                payAmount = rawAmt;
+            } else {
+                payAmount = 1200;
+            }
+        }
+
+        function getTileSvg(key) {
+            const common = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+            switch (key) {
+                case 'send':
+                    return `<svg ${common}><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
+                case 'cashout':
+                    return `<svg ${common}><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>`;
+                case 'recharge':
+                    return `<svg ${common}><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>`;
+                case 'addmoney':
+                    return `<svg ${common}><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>`;
+                case 'transfer':
+                    return `<svg ${common}><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`;
+                case 'insurance':
+                    return `<svg ${common}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`;
+                case 'payment':
+                    return `<svg ${common}><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`;
+                case 'paybill':
+                    return `<svg ${common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`;
+                case 'savings':
+                    return `<svg ${common}><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>`;
+                case 'loan':
+                    return `<svg ${common}><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 10.5C9.5 9.1 10.6 8 12 8s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5-2.5 1.1-2.5 2.5 1.1 2.5 2.5 2.5 2.5-1.1 2.5-2.5"></path></svg>`;
+                default:
+                    return `<svg ${common}><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>`;
+            }
+        }
+
+        function getGuideTiles() {
+            const isEn = MBBH_I18N.getLang() === 'en';
+            if (payMethod === 'Nagad') {
+                return [
+                    { key: 'send', bn: 'সেন্ড মানি', en: 'Send Money', highlight: true },
+                    { key: 'cashout', bn: 'ক্যাশ আউট', en: 'Cash Out', highlight: false },
+                    { key: 'recharge', bn: 'মোবাইল রিচার্জ', en: 'Mobile Recharge', highlight: false },
+                    { key: 'addmoney', bn: 'অ্যাড মানি', en: 'Add Money', highlight: false },
+                    { key: 'transfer', bn: 'ট্রান্সফার মানি', en: 'Transfer Money', highlight: false },
+                    { key: 'insurance', bn: 'ইন্সুরেন্স পলিসি', en: 'Insurance', highlight: false },
+                    { key: 'more', bn: 'অন্যান্য সেবাসমূহ', en: 'More Services', highlight: false }
+                ].map((t) => ({ ...t, icon: getTileSvg(t.key), label: isEn ? t.en : t.bn }));
+            }
+            return [
+                { key: 'send', bn: 'সেন্ড মানি', en: 'Send Money', highlight: true },
+                { key: 'recharge', bn: 'মোবাইল রিচার্জ', en: 'Mobile Recharge', highlight: false },
+                { key: 'cashout', bn: 'ক্যাশ আউট', en: 'Cash Out', highlight: false },
+                { key: 'payment', bn: 'পেমেন্ট', en: 'Payment', highlight: false },
+                { key: 'addmoney', bn: 'অ্যাড মানি', en: 'Add Money', highlight: false },
+                { key: 'paybill', bn: 'পে বিল', en: 'Pay Bill', highlight: false },
+                { key: 'savings', bn: 'সেভিংস', en: 'Savings', highlight: false },
+                { key: 'loan', bn: 'লোন', en: 'Loan', highlight: false }
+            ].map((t) => ({ ...t, icon: getTileSvg(t.key), label: isEn ? t.en : t.bn }));
+        }
+
+        function renderGuideGrid(targetId) {
+            const grid = document.getElementById(targetId);
+            if (!grid) return;
+            const tiles = getGuideTiles();
+            const brandBg = payMethod === 'bKash' ? '#E2136E' : '#F97316';
+            grid.innerHTML = tiles.map((t) => `
+                <div class="guide-tile ${t.highlight ? `highlight ${payMethod === 'bKash' ? 'bkash-tile' : ''}` : ''}">
+                    <div class="guide-tile-icon" style="background:${t.highlight ? brandBg : '#F3F4F6'}; color:${t.highlight ? '#FFFFFF' : brandBg};">${t.icon}</div>
+                    <div class="guide-tile-label">${t.label}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderCheckoutPage() {
+            const isEn = MBBH_I18N.getLang() === 'en';
+            const amtFormatted = formatAmountLocalized(payAmount);
+            const activeNumber = payMethod === 'bKash'
+                ? (payNumbers.bKash || DEFAULT_NUMBERS.bKash)
+                : (payNumbers.Nagad || DEFAULT_NUMBERS.Nagad);
+
+            document.getElementById('pay-amount-hero').textContent = `BDT ${amtFormatted}`;
+            document.getElementById('pay-sub-rule').textContent = isEn
+                ? 'Do NOT Send Money more or less'
+                : 'কম বা বেশি সেন্ড মানি করবেন না';
+            document.getElementById('pay-red-warning').textContent = isEn
+                ? `If you change the payment amount (BDT ${amtFormatted}), you will not be able to receive credit.`
+                : `আপনি যদি টাকার পরিমাণ পরিবর্তন করেন (BDT ${amtFormatted}), আপনি ক্রেডিট পেতে সক্ষম হবেন না।`;
+
+            const banner = document.getElementById('provider-banner');
+            banner.className = `provider-banner ${payMethod === 'bKash' ? 'bkash' : 'nagad'}`;
+            document.getElementById('provider-pill').textContent = payMethod === 'bKash' ? 'bKash' : (isEn ? 'Nagad' : 'নগদ');
+            document.getElementById('provider-title').textContent = payMethod === 'bKash' ? 'BKASH Deposit' : 'NAGAD Deposit';
+
+            document.getElementById('wallet-no-instruction').textContent = payMethod === 'bKash'
+                ? (isEn
+                    ? 'Use Send Money to transfer funds to this bKash Personal account'
+                    : 'এই বিকাশ পার্সোনাল অ্যাকাউন্টে অর্থ প্রদান করতে সেন্ড মানি ব্যবহার করুন')
+                : (isEn
+                    ? 'Use Send Money to transfer funds to this Nagad Personal account'
+                    : 'এই নগদ পার্সোনাল অ্যাকাউন্টে অর্থ প্রদান করতে সেন্ড মানি ব্যবহার করুন');
+
+            document.getElementById('official-pay-number').textContent = activeNumber;
+
+            renderGuideGrid('guide-grid');
+            renderGuideGrid('zoom-guide-grid');
+
+            document.getElementById('tap-enlarge-text').textContent = isEn
+                ? 'Tap image to enlarge'
+                : 'ছবিতে ট্যাপ করে বড় করুন';
+
+            document.getElementById('trx-label').innerHTML = isEn
+                ? `Enter Send Money TrxID <span>(Required)</span>`
+                : `সেন্ড মানি এর TrxID নাম্বারটি লিখুন <span>(প্রয়োজন)</span>`;
+            document.getElementById('trx-input').placeholder = isEn
+                ? 'TrxID must be filled!'
+                : 'TrxID অবশ্যই পূরণ করতে হবে!';
+
+            document.getElementById('warning-title').textContent = isEn ? 'Warning:' : 'সতর্কতা:';
+            document.getElementById('warning-red-line').textContent = isEn
+                ? 'The Transaction ID (TrxID) must be entered accurately, otherwise deposit verification will fail!'
+                : 'লেনদেন আইডি সঠিকভাবে পূরণ করতে হবে, অন্যথায় স্কোর ব্যর্থ হবে !';
+            document.getElementById('warning-note').textContent = payMethod === 'bKash'
+                ? (isEn
+                    ? `Please make sure you Send Money strictly to the official BKASH deposit number (${activeNumber}). Funds sent to any other wallet cannot be recovered.`
+                    : `অনুগ্রহ করে নিশ্চিত হয়ে নিন যে আপনি BKASH deposit ওয়ালেট নম্বরে (${activeNumber}) সেন্ড মানি করছেন। এই নম্বরের অন্য কোনো ওয়ালেট থেকে সেন্ড মানি করলে সেই টাকা পাওয়ার কোনো সম্ভাবনা নাই।`)
+                : (isEn
+                    ? `Please make sure you Send Money strictly to the official NAGAD deposit number (${activeNumber}). Funds sent to any other wallet cannot be recovered.`
+                    : `অনুগ্রহ করে নিশ্চিত হয়ে নিন যে আপনি NAGAD deposit ওয়ালেট নম্বরে (${activeNumber}) সেন্ড মানি করছেন। এই নম্বরের অন্য কোনো ওয়ালেট থেকে সেন্ড মানি করলে সেই টাকা পাওয়ার কোনো সম্ভাবনা নাই।`);
+
+            document.getElementById('zoom-modal-title').textContent = payMethod === 'bKash'
+                ? (isEn ? 'bKash App — Select "Send Money"' : 'বিকাশ অ্যাপ — "সেন্ড মানি" নির্বাচন করুন')
+                : (isEn ? 'Nagad App — Select "Send Money"' : 'নগদ অ্যাপ — "সেন্ড মানি" নির্বাচন করুন');
+            document.getElementById('zoom-modal-caption').textContent = isEn
+                ? `Send exact BDT ${amtFormatted} via Send Money to ${activeNumber}`
+                : `সঠিক পরিমাণ BDT ${amtFormatted} শুধুমাত্র "সেন্ড মানি" করে ${activeNumber} নম্বরে পাঠান`;
+
+            updateConfirmButtonState();
+        }
+
+        function onTrxInput(inp) {
+            inp.value = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            updateConfirmButtonState();
+        }
+
+        function updateConfirmButtonState() {
+            const btn = document.getElementById('btn-confirm-trx');
+            const val = (document.getElementById('trx-input').value || '').trim();
+            const isEn = MBBH_I18N.getLang() === 'en';
+            const ready = !isSubmitting && /^[A-Z0-9]{8,24}$/.test(val);
+            btn.disabled = !ready;
+            btn.className = `btn-confirm-trx ${ready ? (payMethod === 'bKash' ? 'ready-bkash' : 'ready-nagad') : ''}`;
+            btn.textContent = isSubmitting
+                ? (isEn ? 'Submitting...' : 'যাচাই হচ্ছে...')
+                : (isEn ? 'Confirm' : 'নিশ্চিত');
+        }
+
+        function showCheckoutAlert(msg, type = 'info') {
+            const box = document.getElementById('checkout-alert');
+            box.className = `status-alert show ${type}`;
+            box.textContent = msg;
+        }
+
+        async function copyOfficialNumber() {
+            const num = document.getElementById('official-pay-number').textContent.trim();
+            const toast = document.getElementById('copy-toast');
+            try {
+                await navigator.clipboard.writeText(num);
+                toast.textContent = MBBH_I18N.pick(`✓ কপি হয়েছে: ${num}`, `✓ Copied: ${num}`);
+            } catch {
+                toast.textContent = num;
+            }
+            setTimeout(() => {
+                if (toast) toast.textContent = '';
+            }, 3000);
+        }
+
+        function openZoomModal() {
+            document.getElementById('guide-zoom-modal').classList.add('open');
+        }
+
+        function closeZoomModal() {
+            document.getElementById('guide-zoom-modal').classList.remove('open');
+        }
+
+        async function loadAndVerifySession(showStatusBox = false) {
+            try {
+                const res = await MBBH_API.getDashboard();
+                if (res.status === 401) {
+                    window.location.href = 'auth.html?tab=login';
+                    return;
+                }
+                if (res.ok && res.data.success) {
+                    if (res.data.rechargeNumbers) {
+                        payNumbers = {
+                            bKash: res.data.rechargeNumbers.bKash || DEFAULT_NUMBERS.bKash,
+                            Nagad: res.data.rechargeNumbers.Nagad || DEFAULT_NUMBERS.Nagad
+                        };
+                    }
+                    renderCheckoutPage();
+                    if (showStatusBox) {
+                        const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                        const rchs = (res.data.transactions || []).filter((t) => t.type === 'RECHARGE');
+                        const box = document.getElementById('recent-status-box');
+                        if (rchs.length > 0) {
+                            const latest = rchs[0];
+                            box.innerHTML = MBBH_I18N.pick(
+                                `<strong>সর্বশেষ রিচার্জ (${esc(latest.method)}):</strong> TrxID <span style="font-family:monospace;">${esc(latest.trxId)}</span> • ৳${Number(latest.amount).toLocaleString('en-US')} • অবস্থা: <strong>${esc(latest.status)}</strong>`,
+                                `<strong>Latest Recharge (${esc(latest.method)}):</strong> TrxID <span style="font-family:monospace;">${esc(latest.trxId)}</span> • ৳${Number(latest.amount).toLocaleString('en-US')} • Status: <strong>${esc(latest.status)}</strong>`
+                            );
+                        } else {
+                            box.textContent = MBBH_I18N.pick(
+                                `বর্তমান অ্যাকাউন্ট ব্যালেন্স: ৳${Number(res.data.user?.balance || 0).toFixed(2)} — কোনো সাম্প্রতিক রিচার্জ পাওয়া যায়নি।`,
+                                `Current Balance: ৳${Number(res.data.user?.balance || 0).toFixed(2)} — No recent recharge requests.`
+                            );
+                        }
+                        box.classList.add('show');
+                    }
+                }
+            } catch {
+                showCheckoutAlert(MBBH_I18N.pick('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।', 'Could not reach server.'), 'error');
+            }
+        }
+
+        async function refreshRechargeStatus() {
+            await loadAndVerifySession(true);
+        }
+
+        async function submitPaymentTrx(e) {
+            e.preventDefault();
+            if (isSubmitting) return;
+            const trxId = (document.getElementById('trx-input').value || '').trim().toUpperCase();
+            if (!/^[A-Z0-9]{8,24}$/.test(trxId)) {
+                showCheckoutAlert(MBBH_I18N.pick('সঠিক ৮–২৪ অক্ষরের TrxID লিখুন।', 'Enter a valid 8–24 character TrxID.'), 'error');
+                return;
+            }
+            isSubmitting = true;
+            updateConfirmButtonState();
+
+            try {
+                const res = await MBBH_API.submitRecharge({
+                    method: payMethod,
+                    amount: payAmount,
+                    trxId
+                });
+                if (res.ok && res.data.success) {
+                    document.getElementById('trx-input').value = '';
+                    const msg = MBBH_I18N.getLang() === 'en'
+                        ? (res.data.messageEn || res.data.message)
+                        : (res.data.message || res.data.messageEn);
+                    showCheckoutAlert(`✓ ${msg} (TrxID: ${trxId})`, 'success');
+                    document.getElementById('post-success-actions').style.display = 'block';
+                    await loadAndVerifySession(true);
+                } else {
+                    const msg = MBBH_I18N.getLang() === 'en'
+                        ? (res.data?.messageEn || res.data?.message || 'Submission failed.')
+                        : (res.data?.message || res.data?.messageEn || 'জমা দেওয়া যায়নি।');
+                    showCheckoutAlert(msg, 'error');
+                }
+            } catch {
+                showCheckoutAlert(MBBH_I18N.pick('নেটওয়ার্ক ত্রুটি, আবার চেষ্টা করুন।', 'Network error, please retry.'), 'error');
+            } finally {
+                isSubmitting = false;
+                updateConfirmButtonState();
+            }
+        }
+
+        window.addEventListener('mbbh-lang-change', renderCheckoutPage);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            parseQueryParams();
+            renderCheckoutPage();
+            loadAndVerifySession(false);
+        });
+    </script>
+</body>
+</html>

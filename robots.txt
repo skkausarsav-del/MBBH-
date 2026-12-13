@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creatorriaz56-wq.github.io/MBBH-2/sitemap.xml

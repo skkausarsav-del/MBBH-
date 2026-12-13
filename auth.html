@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="QVM_v_vOEsFTuifoOY5SiCJKNNTaDfpsVv8YE9w39nM" />
+    <title>MBBH Login & Registration — ওয়েব পোর্টাল</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/mbbh-logo.png">
+    <link rel="apple-touch-icon" href="images/mbbh-logo.png">
+    <link rel="stylesheet" href="css/mbbh.css">
+    <style>
+        body {
+            background: linear-gradient(180deg, #0A5CE8 0%, #2589FF 26%, #F4F7FC 26%, #F4F7FC 100%);
+        }
+        .auth-blue-hero {
+            background: linear-gradient(135deg, #0A5CE8 0%, #0E78FF 52%, #4BA3FF 100%);
+            padding: 16px 16px 46px;
+            color: #FFFFFF;
+        }
+        .auth-hero-top {
+            max-width: 480px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .auth-hero-center {
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .auth-emblem {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: #FFFFFF;
+            color: #0E78FF;
+            font-size: 32px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(10, 46, 117, 0.28);
+            border: 2px solid rgba(255, 255, 255, 0.90);
+            margin-bottom: 8px;
+        }
+        .auth-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .auth-sheet {
+            background: #FFFFFF;
+            border-radius: 26px;
+            padding: 24px 20px 22px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid #E2E8F0;
+            margin-top: -32px;
+        }
+        .tabs-row {
+            display: flex;
+            background: #F1F5F9;
+            border-radius: 12px;
+            padding: 4px;
+            margin: 16px 0;
+            border: 1px solid #E2E8F0;
+        }
+        .tab-btn {
+            flex: 1;
+            min-height: 42px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #475569;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0A5CE8, #0E78FF);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(14, 120, 255, 0.25);
+        }
+        .captcha-row { display: flex; gap: 10px; align-items: stretch; }
+        .captcha-box {
+            width: 134px;
+            min-height: 46px;
+            border-radius: 10px;
+            border: 1.5px solid #93C5FD;
+            background: #EFF6FF;
+            color: #0A5CE8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            overflow: hidden;
+            font-weight: 800;
+        }
+        .captcha-box svg { display: block; width: 132px; height: 44px; }
+        .switch-direct-link {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0E78FF;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            width: 100%;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-blue-hero">
+        <div class="auth-hero-top">
+            <a href="index.html" style="display:inline-flex; align-items:center; gap:6px; color:#FFFFFF; font-weight:700; font-size:13px;">
+                <span>‹</span>
+                <span data-bn="হোম" data-en="Home">হোম</span>
+            </a>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <a href="download.html" class="lang-btn" style="display:inline-flex; align-items:center;" data-bn="📥 APK" data-en="📥 APK">📥 APK</a>
+                <button id="lang-toggle-btn" type="button" class="lang-btn" onclick="MBBH_I18N.toggle()">🇬🇧 English</button>
+            </div>
+        </div>
+        <div class="auth-hero-center">
+            <div class="auth-emblem"><img src="images/mbbh-logo.png" alt="MBBH Logo"></div>
+            <div style="font-size:20px; font-weight:900; letter-spacing:1.4px; line-height:1.1;">MBBH</div>
+        </div>
+    </div>
+
+    <main class="container-narrow" style="padding-bottom: 36px;">
+        <div class="auth-sheet">
+            <div style="text-align:left;">
+                <h1 style="color:#0E78FF; font-size:22px; font-weight:800;" data-bn="MBBH-এ স্বাগতম!" data-en="Welcome to MBBH!">Welcome to MBBH!</h1>
+            </div>
+
+            <div class="tabs-row">
+                <button id="tab-reg" type="button" class="tab-btn active" onclick="switchTab('register')" data-bn="নিবন্ধন" data-en="Register">Register</button>
+                <button id="tab-login" type="button" class="tab-btn" onclick="switchTab('login')" data-bn="লগইন" data-en="Login">Login</button>
+            </div>
+
+            <div id="alert-box" class="alert" role="alert"></div>
+
+            <!-- REGISTER FORM -->
+            <form id="form-register" onsubmit="handleRegister(event)" autocomplete="on">
+                <div class="form-group">
+                    <div class="form-label"><span data-bn="আপনার নাম *" data-en="Full Name *">আপনার নাম *</span></div>
+                    <input id="reg-name" type="text" name="name" class="form-control" minlength="2" maxlength="60" autocomplete="name" data-ph-bn="আপনার পূর্ণ নাম লিখুন" data-ph-en="Enter your full name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">
+                        <span data-bn="মোবাইল নম্বর" data-en="Mobile Number">Mobile Number</span>
+                        <span id="reg-op-badge" class="op-badge" style="display:none;"></span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="input-prefix">+880</span>
+                        <input id="reg-phone" type="tel" name="username" class="form-control has-prefix" maxlength="11" inputmode="numeric" autocomplete="username" placeholder="017XXXXXXXX" oninput="onPhoneInput(this, 'reg-op-badge')" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label"><span data-bn="পাসওয়ার্ড" data-en="Password">Password</span></div>
+                    <div class="input-wrap">
+                        <input id="reg-pass" type="password" name="password" class="form-control has-toggle" minlength="6" autocomplete="new-password" data-ph-bn="পাসওয়ার্ড লিখুন" data-ph-en="Enter password" placeholder="Enter password" required>
+                        <button type="button" class="eye-btn" aria-label="Toggle password" onclick="togglePass('reg-pass', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label"><span data-bn="পাসওয়ার্ড নিশ্চিত করুন" data-en="Confirm Password">Confirm Password</span></div>
+                    <div class="input-wrap">
+                        <input id="reg-confirm" type="password" name="confirm_password" class="form-control has-toggle" minlength="6" autocomplete="new-password" data-ph-bn="পাসওয়ার্ড পুনরায় লিখুন" data-ph-en="Re-enter password" placeholder="Re-enter password" required>
+                        <button type="button" class="eye-btn" aria-label="Toggle confirm password" onclick="togglePass('reg-confirm', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label"><span data-bn="আমন্ত্রণ কোড" data-en="Invitation Code">Invitation Code</span></div>
+                    <input id="reg-ref" type="text" name="referral" class="form-control" maxlength="32" data-ph-bn="ঐচ্ছিক" data-ph-en="Optional" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">
+                        <span data-bn="ক্যাপচা কোড" data-en="CAPTCHA">CAPTCHA</span>
+                    </div>
+                    <div class="captcha-row">
+                        <input id="reg-captcha" type="text" inputmode="numeric" maxlength="4" class="form-control" data-ph-bn="৪-ডিজিট কোড" data-ph-en="4-digit code" placeholder="4-digit code" required>
+                        <div id="reg-captcha-box" class="captcha-box" title="Refresh CAPTCHA" onclick="loadCaptcha('reg')">...</div>
+                    </div>
+                </div>
+
+                <button id="btn-reg" type="submit" class="btn btn-gold btn-block" data-bn="নিবন্ধন সম্পন্ন করুন ➔" data-en="Register Now ➔">নিবন্ধন সম্পন্ন করুন ➔</button>
+                <button type="button" class="switch-direct-link" onclick="switchTab('login')" data-bn="ইতিমধ্যে অ্যাকাউন্ট আছে? সরাসরি লগইন করুন" data-en="Already have an account? Login Directly">ইতিমধ্যে অ্যাকাউন্ট আছে? সরাসরি লগইন করুন</button>
+            </form>
+
+            <!-- LOGIN FORM -->
+            <form id="form-login" style="display:none;" onsubmit="handleLogin(event)" autocomplete="on">
+                <div class="form-group">
+                    <div class="form-label">
+                        <span data-bn="মোবাইল নম্বর" data-en="Mobile Number">Mobile Number</span>
+                        <span id="login-op-badge" class="op-badge" style="display:none;"></span>
+                    </div>
+                    <div class="input-wrap">
+                        <span class="input-prefix">+880</span>
+                        <input id="login-phone" type="tel" name="username" class="form-control has-prefix" maxlength="11" inputmode="numeric" autocomplete="username" placeholder="017XXXXXXXX" oninput="onPhoneInput(this, 'login-op-badge')" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label"><span data-bn="পাসওয়ার্ড" data-en="Password">Password</span></div>
+                    <div class="input-wrap">
+                        <input id="login-pass" type="password" name="password" class="form-control has-toggle" autocomplete="current-password" data-ph-bn="পাসওয়ার্ড লিখুন" data-ph-en="Enter password" placeholder="Enter password" required>
+                        <button type="button" class="eye-btn" aria-label="Toggle password" onclick="togglePass('login-pass', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">
+                        <span data-bn="ক্যাপচা কোড" data-en="CAPTCHA">CAPTCHA</span>
+                    </div>
+                    <div class="captcha-row">
+                        <input id="login-captcha" type="text" inputmode="numeric" maxlength="4" class="form-control" data-ph-bn="৪-ডিজিট কোড" data-ph-en="4-digit code" placeholder="4-digit code" required>
+                        <div id="login-captcha-box" class="captcha-box" title="Refresh CAPTCHA" onclick="loadCaptcha('login')">...</div>
+                    </div>
+                </div>
+
+                <button id="btn-login" type="submit" class="btn btn-gold btn-block" data-bn="লগইন করুন ➔" data-en="Login Now ➔">Login Now ➔</button>
+                <button type="button" class="switch-direct-link" onclick="switchTab('register')" data-bn="নতুন সদস্য? এখনই নিবন্ধন করুন" data-en="New member? Create Account">New member? Create Account</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const captchaIds = { reg: '', login: '' };
+
+        function showAlert(msg, type = 'error') {
+            const box = document.getElementById('alert-box');
+            box.className = `alert alert-${type} show`;
+            box.textContent = msg;
+        }
+
+        function hideAlert() {
+            const box = document.getElementById('alert-box');
+            box.className = 'alert';
+            box.textContent = '';
+        }
+
+        function togglePass(inputId, btn) {
+            const el = document.getElementById(inputId);
+            el.type = el.type === 'password' ? 'text' : 'password';
+            btn.textContent = el.type === 'password' ? '👁' : '🙈';
+        }
+
+        function onPhoneInput(input, badgeId) {
+            input.value = input.value.replace(/\D/g, '').slice(0, 11);
+            const badge = document.getElementById(badgeId);
+            const p = input.value.slice(0, 3);
+            const ops = { '013': 'Grameenphone', '017': 'Grameenphone', '018': 'Robi', '019': 'Banglalink', '014': 'Banglalink', '016': 'Airtel', '015': 'Teletalk' };
+            if (ops[p]) {
+                badge.textContent = `🇧🇩 ${ops[p]}`;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function switchTab(tab) {
+            const isReg = tab === 'register';
+            document.getElementById('form-register').style.display = isReg ? 'block' : 'none';
+            document.getElementById('form-login').style.display = isReg ? 'none' : 'block';
+            document.getElementById('tab-reg').classList.toggle('active', isReg);
+            document.getElementById('tab-login').classList.toggle('active', !isReg);
+            hideAlert();
+            loadCaptcha(isReg ? 'reg' : 'login');
+        }
+
+        async function loadCaptcha(mode) {
+            const box = document.getElementById(`${mode}-captcha-box`);
+            const input = document.getElementById(`${mode}-captcha`);
+            input.value = '';
+            box.innerHTML = '<span class="spinner spinner-gold"></span>';
+            try {
+                const res = await MBBH_API.getCaptcha();
+                if (res.ok && res.data.captchaId) {
+                    captchaIds[mode] = res.data.captchaId;
+                    box.innerHTML = res.data.svg;
+                } else {
+                    box.textContent = 'Retry ↻';
+                }
+            } catch {
+                box.textContent = 'Offline ↻';
+            }
+        }
+
+        function pickApiMsg(data, fallbackBn, fallbackEn) {
+            if (MBBH_I18N.getLang() === 'en') return data?.messageEn || data?.message || fallbackEn;
+            return data?.message || data?.messageEn || fallbackBn;
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            hideAlert();
+            const name = document.getElementById('reg-name').value.trim().replace(/\s+/g, ' ');
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-pass').value;
+            const confirmPassword = document.getElementById('reg-confirm').value;
+            const referralCode = document.getElementById('reg-ref').value.trim();
+            const captcha = document.getElementById('reg-captcha').value.trim();
+
+            if (name.length < 2 || name.length > 60) {
+                return showAlert(MBBH_I18N.pick('অনুগ্রহ করে আপনার নাম লিখুন (কমপক্ষে ২ অক্ষর)।', 'Please enter your full name (at least 2 characters).'));
+            }
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                return showAlert(MBBH_I18N.pick('সঠিক ১১-সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (০১৩–০১৯)।', 'Enter a valid 11-digit Bangladeshi phone number (013–019).'));
+            }
+            if (password.length < 6) {
+                return showAlert(MBBH_I18N.pick('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', 'Password must be at least 6 characters.'));
+            }
+            if (password !== confirmPassword) {
+                return showAlert(MBBH_I18N.pick('পাসওয়ার্ড দুটি মেলেনি!', 'Passwords do not match!'));
+            }
+            if (!/^\d{4}$/.test(captcha)) {
+                return showAlert(MBBH_I18N.pick('সঠিক ৪-সংখ্যার ক্যাপচা কোড দিন।', 'Enter the 4-digit CAPTCHA code.'));
+            }
+
+            const btn = document.getElementById('btn-reg');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> ${MBBH_I18N.pick('নিবন্ধন প্রক্রিয়াধীন...', 'Registering...')}`;
+            const slowTimer = setTimeout(() => {
+                showAlert(MBBH_I18N.pick('সার্ভার চালু হচ্ছে... অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন।', 'Waking up backend server... please wait a few seconds.'), 'info');
+            }, 4000);
+
+            try {
+                const res = await MBBH_API.register({ name, phone, password, confirmPassword, referralCode, captchaId: captchaIds.reg, captcha });
+                clearTimeout(slowTimer);
+                if (res.ok && res.data.success) {
+                    try {
+                        sessionStorage.removeItem('mbbh_notice_seen');
+                        sessionStorage.removeItem('mbbh_pending_ref');
+                    } catch {}
+                    showAlert(pickApiMsg(res.data, 'নিবন্ধন সফল হয়েছে!', 'Registration successful!'), 'success');
+                    setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
+                } else {
+                    showAlert(pickApiMsg(res.data, 'নিবন্ধন ব্যর্থ হয়েছে।', 'Registration failed.'), 'error');
+                    loadCaptcha('reg');
+                }
+            } catch {
+                clearTimeout(slowTimer);
+                showAlert(MBBH_I18N.pick('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। পরে আবার চেষ্টা করুন।', 'Could not reach backend server. Please try again.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = MBBH_I18N.pick('নিবন্ধন সম্পন্ন করুন ➔', 'Register Now ➔');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            hideAlert();
+            const phone = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-pass').value;
+            const captcha = document.getElementById('login-captcha').value.trim();
+
+            if (!/^01[3-9]\d{8}$/.test(phone)) {
+                return showAlert(MBBH_I18N.pick('সঠিক ১১-সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (০১৩–০১৯)।', 'Enter a valid 11-digit Bangladeshi phone number (013–019).'));
+            }
+            if (!/^\d{4}$/.test(captcha)) {
+                return showAlert(MBBH_I18N.pick('সঠিক ৪-সংখ্যার ক্যাপচা কোড দিন।', 'Enter the 4-digit CAPTCHA code.'));
+            }
+
+            const btn = document.getElementById('btn-login');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> ${MBBH_I18N.pick('যাচাই করা হচ্ছে...', 'Logging in...')}`;
+            const slowTimer = setTimeout(() => {
+                showAlert(MBBH_I18N.pick('সার্ভার চালু হচ্ছে... অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন।', 'Waking up backend server... please wait a few seconds.'), 'info');
+            }, 4000);
+
+            try {
+                const res = await MBBH_API.login({ phone, password, captchaId: captchaIds.login, captcha });
+                clearTimeout(slowTimer);
+                if (res.ok && res.data.success) {
+                    try { sessionStorage.removeItem('mbbh_notice_seen'); } catch {}
+                    showAlert(pickApiMsg(res.data, 'লগইন সফল হয়েছে!', 'Login successful!'), 'success');
+                    setTimeout(() => { window.location.href = 'dashboard.html'; }, 600);
+                } else {
+                    showAlert(pickApiMsg(res.data, 'লগইন ব্যর্থ হয়েছে।', 'Login failed.'), 'error');
+                    loadCaptcha('login');
+                }
+            } catch {
+                clearTimeout(slowTimer);
+                showAlert(MBBH_I18N.pick('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।', 'Could not reach backend server.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = MBBH_I18N.pick('লগইন করুন ➔', 'Login Now ➔');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const rawRef = (params.get('ref') || '').trim();
+            const safeUrlRef = /^[a-zA-Z0-9_-]{2,32}$/.test(rawRef) ? rawRef : '';
+            let savedRef = '';
+            try {
+                if (safeUrlRef) {
+                    sessionStorage.setItem('mbbh_pending_ref', safeUrlRef);
+                }
+                const stored = (sessionStorage.getItem('mbbh_pending_ref') || '').trim();
+                savedRef = /^[a-zA-Z0-9_-]{2,32}$/.test(stored) ? stored : '';
+            } catch {}
+            const activeRef = safeUrlRef || savedRef;
+            const tab = params.get('tab');
+            if (activeRef) document.getElementById('reg-ref').value = activeRef;
+            if (tab === 'login' && !safeUrlRef) {
+                switchTab('login');
+            } else {
+                switchTab('register');
+            }
+            try {
+                const me = await MBBH_API.me();
+                if (me.ok && me.data.success) {
+                    window.location.href = 'dashboard.html';
+                }
+            } catch {}
+        });
+    </script>
+</body>
+</html>

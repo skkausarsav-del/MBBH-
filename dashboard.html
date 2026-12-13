@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="QVM_v_vOEsFTuifoOY5SiCJKNNTaDfpsVv8YE9w39nM" />
+    <meta name="robots" content="noindex, nofollow">
+    <title>MBBH Dashboard — সদস্য ড্যাশবোর্ড</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/mbbh-logo.png">
+    <link rel="apple-touch-icon" href="images/mbbh-logo.png">
+    <link rel="stylesheet" href="css/mbbh.css">
+    <style>
+        .dash-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 12px 0;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .dash-nav::-webkit-scrollbar { display: none; }
+        .nav-pill {
+            flex: 0 0 auto;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #475569;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .nav-pill.active {
+            background: linear-gradient(135deg, #0A5CE8, #0E78FF);
+            color: #FFFFFF;
+            border-color: #0E78FF;
+            box-shadow: 0 4px 12px rgba(14, 120, 255, 0.25);
+        }
+        /* Profile / Balance Hero Card matching Royal Blue reference */
+        .profile-blue-hero {
+            background: linear-gradient(135deg, #0A5CE8 0%, #0E78FF 52%, #3B9BFF 100%);
+            border-radius: 20px;
+            padding: 18px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            box-shadow: 0 12px 30px rgba(14, 120, 255, 0.24);
+        }
+        .profile-hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .profile-hero-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            color: #0E78FF;
+            font-size: 20px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            flex-shrink: 0;
+        }
+        .hero-pill-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .hero-balance-inner {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+        }
+        .hero-balance-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .hero-glass-action {
+            min-height: 40px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .stat-box {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0E78FF;
+            word-break: break-word;
+        }
+        .stat-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        /* Task Hall & Task Details (Video-Matched Two-Screen Layout) */
+        .task-hall-shell,
+        .task-details-shell {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+        }
+        .task-hall-topbar {
+            background: linear-gradient(135deg, #0A5CE8, #0E78FF);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            min-height: 52px;
+        }
+        .task-topbar-btn {
+            min-width: 44px;
+            min-height: 40px;
+            background: transparent;
+            border: none;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .task-topbar-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .task-topbar-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #FFFFFF;
+            text-align: center;
+        }
+        .task-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .task-stat-cell {
+            padding: 12px 10px;
+            text-align: center;
+        }
+        .task-stat-cell + .task-stat-cell {
+            border-left: 1px solid #E2E8F0;
+        }
+        .task-stat-num {
+            font-size: 21px;
+            font-weight: 900;
+            color: #0F172A;
+            line-height: 1.2;
+        }
+        .task-stat-lbl {
+            font-size: 11.5px;
+            color: #475569;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .task-subinfo-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            background: #F8FAFC;
+            padding: 7px 14px;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 11.5px;
+            color: #334155;
+        }
+        .task-cards-stack {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F4F7FC;
+        }
+        .task-hall-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .task-hall-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(14, 120, 255, 0.14);
+        }
+        .task-hall-thumb-wrap {
+            position: relative;
+            width: 100%;
+            height: 165px;
+            background: #0F172A;
+            overflow: hidden;
+        }
+        .task-hall-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .task-hall-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .task-hall-play-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.48);
+            border: 2px solid rgba(255, 255, 255, 0.88);
+            color: #FFFFFF;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 3px;
+            backdrop-filter: blur(4px);
+        }
+        .task-hall-completed-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .task-hall-completed-pill {
+            background: rgba(17, 24, 39, 0.92);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 22px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .task-hall-price-bar {
+            background: linear-gradient(90deg, #0E78FF, #2589FF);
+            color: #FFFFFF;
+            font-size: 14.5px;
+            font-weight: 800;
+            text-align: center;
+            padding: 9px 12px;
+        }
+        .task-details-body {
+            padding: 18px 16px 24px;
+            background: #FFFFFF;
+        }
+        .task-vinyl-wrap {
+            position: relative;
+            width: 164px;
+            height: 164px;
+            margin: 4px auto 14px;
+            border-radius: 50%;
+            padding: 4px;
+            background: #F1F5F9;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+        }
+        .task-vinyl-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            animation: mbbhDiscSpin 7.5s linear infinite;
+            animation-play-state: paused;
+        }
+        .task-vinyl-img.spinning {
+            animation-play-state: running;
+        }
+        .task-vinyl-spindle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            border: 3px solid #0F172A;
+            pointer-events: none;
+        }
+        @keyframes mbbhDiscSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .task-player-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+        }
+        .task-player-toggle-btn {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            border-radius: 50%;
+            border: none;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .task-player-progress-track {
+            flex: 1;
+            height: 5px;
+            border-radius: 999px;
+            background: #CBD5E1;
+            overflow: hidden;
+        }
+        .task-player-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #0E78FF;
+            transition: width 0.25s linear;
+        }
+        .task-meta-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .task-meta-lbl {
+            font-size: 11.5px;
+            color: #64748B;
+            font-weight: 600;
+        }
+        .task-meta-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .task-meta-intro {
+            font-size: 13px;
+            line-height: 1.65;
+            color: #334155;
+        }
+        .task-req-box {
+            border-top: 1px solid #E2E8F0;
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .task-req-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+        .task-gate-progress-wrap {
+            margin-top: 10px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0E78FF, #10B981);
+            transition: width 0.25s linear;
+        }
+        .task-dual-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .btn-play-later {
+            background: #E53935;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.25);
+        }
+        .btn-submit-review {
+            background: #009688;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 150, 136, 0.28);
+        }
+        .mbbh-success-toast {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1300;
+            background: rgba(17, 24, 39, 0.92);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 14px 28px;
+            border-radius: 10px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
+            pointer-events: none;
+        }
+        /* One-shot bottom-to-top floating reward celebration layer */
+        #mbbh-reward-float-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1200;
+            overflow: hidden;
+        }
+        .reward-float-badge {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #0E78FF, #10B981);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 18px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 12px 32px rgba(14, 120, 255, 0.42);
+            white-space: nowrap;
+            will-change: transform, opacity;
+            animation: mbbhFloatBadgeUp 2.3s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+        }
+        .reward-float-particle {
+            position: fixed;
+            bottom: -10px;
+            font-size: 26px;
+            line-height: 1;
+            will-change: transform, opacity;
+            animation: mbbhFloatParticleUp var(--dur, 2.2s) cubic-bezier(0.2, 0.85, 0.35, 1) var(--delay, 0s) 1 forwards;
+        }
+        @keyframes mbbhFloatBadgeUp {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 30px) scale(0.84);
+            }
+            18% {
+                opacity: 1;
+                transform: translate(-50%, -18vh) scale(1.06);
+            }
+            75% {
+                opacity: 1;
+                transform: translate(-50%, -68vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -92vh) scale(0.94);
+            }
+        }
+        @keyframes mbbhFloatParticleUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.75) rotate(0deg);
+            }
+            16% {
+                opacity: 1;
+                transform: translateY(-16vh) scale(1.1) rotate(10deg);
+            }
+            80% {
+                opacity: 0.92;
+                transform: translateY(-76vh) scale(1) rotate(-12deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-102vh) scale(0.85) rotate(14deg);
+            }
+        }
+        .vip-cards-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 760px) {
+            .vip-cards-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        .vip-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .vip-card::before {
+            content: "";
+            position: absolute;
+            right: -28px;
+            top: -30px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+        .vip-card.current {
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 12px 28px rgba(14, 120, 255, 0.28);
+        }
+        .vip-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .vip-card-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+        .vip-active-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+        .vip-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .vip-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.96);
+        }
+        .vip-bullet-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .vip-diamond {
+            color: #FFD54F;
+            font-size: 10px;
+            line-height: 1;
+        }
+        .vip-pill-btn {
+            min-height: 36px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            transition: transform 0.12s ease, background 0.15s ease;
+        }
+        .vip-pill-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.34);
+            transform: translateY(-1px);
+        }
+        .vip-pill-btn:disabled {
+            opacity: 0.95;
+            cursor: default;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        th {
+            color: #0E78FF;
+            font-weight: 700;
+            font-size: 11.5px;
+        }
+        .pay-box {
+            background: #EFF6FF;
+            border: 1px dashed #60A5FA;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .rch-method-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .rch-method-card {
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        .rch-method-card:hover {
+            transform: translateY(-1px);
+        }
+        .rch-method-card.active-bkash {
+            border-color: #E2136E;
+            background: #FDF2F8;
+            box-shadow: 0 0 0 1px rgba(226, 19, 110, 0.35);
+        }
+        .rch-method-card.active-nagad {
+            border-color: #F59E0B;
+            background: #FFFBEB;
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+        }
+        .rch-method-badge {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 6px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+            color: #FFFFFF;
+        }
+        .rch-method-badge.bkash { background: linear-gradient(135deg, #E2136E, #B00B54); }
+        .rch-method-badge.nagad { background: linear-gradient(135deg, #F97316, #EA580C); }
+        .rch-preset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .rch-preset-btn {
+            min-height: 40px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            background: #F8FAFC;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .rch-preset-btn.selected {
+            background: linear-gradient(135deg, #0A5CE8, #0E78FF);
+            color: #FFFFFF;
+            border-color: #0E78FF;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(14, 120, 255, 0.25);
+        }
+        .btn-rch-bkash {
+            background: linear-gradient(135deg, #EC4899, #DB2777);
+            color: #FFFFFF;
+            border: 1px solid #F472B6;
+            font-weight: 800;
+        }
+        .btn-rch-nagad {
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            color: #FFFFFF;
+            border: 1px solid #FB923C;
+            font-weight: 800;
+        }
+        .copy-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 700;
+            color: #0E78FF;
+            word-break: break-all;
+        }
+        #loading-screen {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+        }
+        .holiday-banner {
+            display: none;
+            background: #EFF6FF;
+            border: 1px solid #93C5FD;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            color: #1E40AF;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .holiday-banner.show {
+            display: block;
+        }
+        .mbbh-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .mbbh-modal-backdrop.open {
+            display: flex;
+        }
+        .mbbh-modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: #FFFFFF;
+            border: 1.5px solid #93C5FD;
+            border-radius: 20px;
+            padding: 22px 20px;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.25);
+            text-align: center;
+            animation: holidayPop 0.2s ease-out;
+        }
+        /* Official Blue Event / Platform Notice Modal matching screenshot */
+        .notice-blue-wrap {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: holidayPop 0.2s ease-out;
+        }
+        .notice-blue-card {
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #A7DCFF 0%, #6B9EFF 42%, #6778F7 100%);
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-radius: 22px;
+            padding: 14px 14px 16px;
+            color: #FFFFFF;
+            box-shadow: 0 22px 54px rgba(10, 46, 117, 0.45);
+            text-align: left;
+        }
+        .notice-music-hero {
+            position: relative;
+            background: linear-gradient(180deg, #E3F4FF 0%, #9AD4FF 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            border-radius: 18px;
+            padding: 20px 10px 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(10, 46, 117, 0.16);
+        }
+        .notice-notes-row {
+            position: absolute;
+            top: 4px;
+            left: 22px;
+            right: 22px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 900;
+            color: #0B3B8C;
+            pointer-events: none;
+        }
+        .notice-hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .notice-big-title {
+            font-size: 25px;
+            line-height: 1.1;
+            font-weight: 900;
+            color: #0A52DB;
+            text-shadow:
+                -1.5px -1.5px 0 #FFFFFF,
+                 1.5px -1.5px 0 #FFFFFF,
+                -1.5px  1.5px 0 #FFFFFF,
+                 1.5px  1.5px 0 #FFFFFF,
+                 0 3px 6px rgba(10, 79, 214, 0.45);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .notice-brand-ribbon {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #60A5FA;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            font-style: italic;
+            color: #0F172A;
+        }
+        .notice-red-topics {
+            text-align: center;
+            color: #C8102E;
+            font-size: 14.5px;
+            font-weight: 900;
+            line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.78);
+            margin-bottom: 10px;
+        }
+        .notice-sec-heading-1 {
+            text-align: center;
+            font-size: 16.5px;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 1.35;
+            text-shadow: 0 1.5px 6px #B91C1C, 0 1px 2px rgba(7, 29, 73, 0.6);
+            margin: 14px 0 4px;
+        }
+        .notice-sec-sub-1 {
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #FFF1F2;
+            line-height: 1.45;
+            text-shadow: 0 1px 5px #9F1239;
+            margin-bottom: 8px;
+        }
+        .notice-sec-heading-2 {
+            text-align: center;
+            font-size: 16.5px;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 1.35;
+            text-shadow: 0 1.5px 6px #B45309, 0 1px 2px rgba(7, 29, 73, 0.6);
+            margin: 16px 0 4px;
+        }
+        .notice-sec-sub-2 {
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #FEF9C3;
+            line-height: 1.45;
+            text-shadow: 0 1px 3px rgba(7, 29, 73, 0.55);
+            margin-bottom: 8px;
+        }
+        .notice-big-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.45;
+            text-shadow: 0 1px 3px rgba(7, 29, 73, 0.55);
+        }
+        .notice-amt {
+            color: #FEF08A;
+            font-weight: 900;
+        }
+        .notice-terms-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: 14px;
+            padding: 12px;
+            margin: 14px 0 14px;
+        }
+        .notice-close-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        @keyframes holidayPop {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .holiday-emoji {
+            font-size: 46px;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .holiday-pill-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 14px 0 18px;
+            text-align: left;
+            font-size: 12px;
+        }
+        .holiday-pill-item {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 9px;
+            padding: 8px 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-wrap">
+                <div class="brand-mark"><img src="images/mbbh-logo.png" alt="MBBH Logo"></div>
+                <div>
+                    <div class="brand-title">MBBH</div>
+                    <div class="brand-sub" id="header-user-id">Member Portal</div>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button id="lang-toggle-btn" type="button" class="lang-btn" onclick="MBBH_I18N.toggle()">🇬🇧 English</button>
+                <button id="btn-refresh" type="button" class="btn btn-dark btn-sm" onclick="loadDashboard(true)" data-bn="↻ রিফ্রেশ" data-en="↻ Refresh">↻ রিফ্রেশ</button>
+                <button id="btn-logout" type="button" class="btn btn-outline btn-sm" onclick="handleLogout()" data-bn="লগআউট" data-en="Logout">লগআউট</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 40px;">
+        <div id="loading-screen">
+            <span class="spinner spinner-gold" style="width:32px; height:32px; border-width:3px;"></span>
+            <p style="color:var(--text-secondary); font-size:14px;" data-bn="আপনার নিরাপদ অ্যাকাউন্ট তথ্য লোড হচ্ছে..." data-en="Loading your verified MBBH account...">আপনার নিরাপদ অ্যাকাউন্ট তথ্য লোড হচ্ছে...</p>
+        </div>
+
+        <div id="dash-content" style="display:none;">
+            <nav class="dash-nav" aria-label="Dashboard sections">
+                <button type="button" class="nav-pill active" data-tab="overview" onclick="switchDashTab('overview')" data-bn="🏠 ওভারভিউ" data-en="🏠 Overview">🏠 ওভারভিউ</button>
+                <button type="button" class="nav-pill" data-tab="tasks" onclick="switchDashTab('tasks')" data-bn="🎵 দৈনিক টাস্ক" data-en="🎵 Daily Tasks">🎵 দৈনিক টাস্ক</button>
+                <button type="button" class="nav-pill" data-tab="vip" onclick="switchDashTab('vip')" data-bn="👑 VIP প্ল্যান" data-en="👑 VIP Plans">👑 VIP প্ল্যান</button>
+                <a href="lottery/index.html" class="nav-pill" style="display:inline-flex; align-items:center; text-decoration:none; border-color:#F59E0B; background:#FFFBEB; color:#B45309;" data-bn="🎰 লটারি" data-en="🎰 Lottery">🎰 লটারি</a>
+                <button type="button" class="nav-pill" data-tab="wallet" onclick="switchDashTab('wallet')" data-bn="💳 ওয়ালেট ও লেনদেন" data-en="💳 Wallet & Ledger">💳 ওয়ালেট ও লেনদেন</button>
+                <button type="button" class="nav-pill" data-tab="team" onclick="switchDashTab('team')" data-bn="🤝 টিম ও রেফারেল" data-en="🤝 Team & Referrals">🤝 টিম ও রেফারেল</button>
+            </nav>
+
+            <div id="dash-alert" class="alert" role="alert"></div>
+
+            <!-- OVERVIEW TAB -->
+            <section id="panel-overview" class="tab-panel active">
+                <div id="dash-banner-carousel" style="margin-bottom: 14px;" aria-label="MBBH Official Photo Banners"></div>
+                <div class="profile-blue-hero">
+                    <div class="profile-hero-top">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="profile-hero-avatar">M</div>
+                            <div>
+                                <div style="font-size:11.5px; color:rgba(255,255,255,0.88);" data-bn="স্বাগতম," data-en="Welcome back,">স্বাগতম,</div>
+                                <h1 id="ov-phone" style="font-size:20px; font-weight:800; color:#FFFFFF; line-height:1.2;">—</h1>
+                                <div id="ov-meta" style="font-size:11.5px; color:rgba(255,255,255,0.86);">—</div>
+                            </div>
+                        </div>
+                        <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <button type="button" class="hero-pill-btn" onclick="openOfficialNoticeModal()" data-bn="📢 নোটিশ" data-en="📢 Notice">📢 নোটিশ</button>
+                                <span id="ov-vip-badge" class="badge" style="background:rgba(255,255,255,0.22); color:#FFFFFF; border:1px solid rgba(255,255,255,0.4);">G0 (Free Internship)</span>
+                            </div>
+                            <div id="ov-origin" style="font-size:11px; color:rgba(255,255,255,0.82);">—</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-balance-inner">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                            <div>
+                                <div style="font-size:12px; color:rgba(255,255,255,0.88);" data-bn="মূল ব্যালেন্স (৳)" data-en="Balance (৳)">মূল ব্যালেন্স (৳)</div>
+                                <div id="ov-hero-balance" style="font-size:26px; font-weight:900; color:#FFFFFF; line-height:1.15;">৳0.00</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:12px; color:rgba(255,255,255,0.88);" data-bn="পার্সোনাল ওয়ালেট (৳)" data-en="Personal Wallet (৳)">পার্সোনাল ওয়ালেট (৳)</div>
+                                <div id="ov-hero-personal" style="font-size:20px; font-weight:800; color:#FFFFFF; line-height:1.2;">৳0.00</div>
+                            </div>
+                        </div>
+                        <div class="hero-balance-actions">
+                            <button type="button" class="hero-glass-action" onclick="switchDashTab('wallet')" data-bn="💳 রিচার্জ" data-en="💳 Recharge">💳 রিচার্জ</button>
+                            <button type="button" class="hero-glass-action" onclick="switchDashTab('wallet')" data-bn="💸 উত্তোলন" data-en="💸 Withdraw">💸 উত্তোলন</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-bottom: 14px;">
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="মূল ব্যালেন্স" data-en="Main Balance">মূল ব্যালেন্স</div>
+                        <div class="stat-value" id="stat-balance">৳0.00</div>
+                        <div class="stat-sub" id="stat-personal-wallet">Personal: ৳0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="আজকের উপার্জন" data-en="Today's Earnings">আজকের উপার্জন</div>
+                        <div class="stat-value" id="stat-today" style="color:var(--green);">৳0.00</div>
+                        <div class="stat-sub" id="stat-yesterday">Yesterday: ৳0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="আজকের টাস্ক" data-en="Tasks Today">আজকের টাস্ক</div>
+                        <div class="stat-value" id="stat-tasks">0 / 4</div>
+                        <div class="stat-sub" id="stat-expire">Expires in: 2 days</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="মাসিক উপার্জন" data-en="Monthly Earnings">মাসিক উপার্জন</div>
+                        <div class="stat-value" id="stat-monthly">৳0.00</div>
+                        <div class="stat-sub" id="stat-ref-income">Ref Income: ৳0.00</div>
+                    </div>
+                </div>
+
+                <div id="ov-vip-lottery-limit-notice" style="display:none; margin-bottom:14px; padding:14px 16px; border-radius:16px; background:linear-gradient(135deg,#0E78FF,#1E40AF); color:#FFFFFF; box-shadow:0 8px 22px rgba(14,120,255,0.22); cursor:pointer;" role="button" tabindex="0" onclick="switchDashTab('vip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchDashTab('vip');}"></div>
+
+                <div class="grid-2" style="margin-bottom: 14px;">
+                    <div class="card">
+                        <h2 style="font-size:15px; color:#0E78FF; margin-bottom:8px;" data-bn="দ্রুত অ্যাকশন" data-en="Quick Actions">দ্রুত অ্যাকশন</h2>
+                        <div class="grid-2">
+                            <button type="button" class="btn btn-gold btn-sm" onclick="switchDashTab('tasks')" data-bn="🎵 টাস্ক শুরু করুন" data-en="🎵 Do Daily Tasks">🎵 টাস্ক শুরু করুন</button>
+                            <a href="lottery/index.html" class="btn btn-sm" style="background:linear-gradient(135deg,#F59E0B,#D97706); color:#FFFFFF;" data-bn="🎰 লটারি খেলুন" data-en="🎰 Play Lottery">🎰 লটারি খেলুন</a>
+                            <button type="button" class="btn btn-green btn-sm" onclick="switchDashTab('wallet')" data-bn="💳 রিচার্জ / উত্তোলন" data-en="💳 Recharge / Withdraw">💳 রিচার্জ / উত্তোলন</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="switchDashTab('vip')" data-bn="👑 VIP আপগ্রেড" data-en="👑 Upgrade VIP">👑 VIP আপগ্রেড</button>
+                            <a href="download.html" class="btn btn-dark btn-sm" data-bn="📥 APK ডাউনলোড" data-en="📥 Android APK">📥 APK ডাউনলোড</a>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openOfficialNoticeModal()" data-bn="📢 অফিসিয়াল নোটিশ" data-en="📢 Event Notice">📢 অফিসিয়াল নোটিশ</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2 style="font-size:15px; color:#0E78FF; margin-bottom:8px;" data-bn="সংযুক্ত ওয়ালেট ও নিরাপত্তা" data-en="Wallet & Security Summary">সংযুক্ত ওয়ালেট ও নিরাপত্তা</h2>
+                        <p id="ov-wallet-status" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">—</p>
+                        <div style="font-size:12px; color:var(--text-muted);" id="ov-totals">Total Recharged: ৳0.00 • Total Withdrawn: ৳0.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASKS TAB (Task Hall <-> Task Details matching reference video) -->
+            <section id="panel-tasks" class="tab-panel">
+                <div id="tasks-holiday-banner" class="holiday-banner"></div>
+                <div id="tracks-list"></div>
+            </section>
+
+            <!-- VIP PLANS TAB -->
+            <section id="panel-vip" class="tab-panel">
+                <div id="vip-lottery-unlock-banner" style="display:none; margin-bottom:14px; padding:16px; border-radius:16px; background:linear-gradient(135deg,#0B63F6,#1D4ED8); border:2px solid #FACC15; color:#FFFFFF; box-shadow:0 10px 26px rgba(11,99,246,0.22);"></div>
+                <div class="card" style="margin-bottom: 14px;">
+                    <h2 style="font-size:18px; color:var(--gold);" data-bn="MBBH ভিআইপি মেম্বারশিপ প্ল্যান (G0–M3 • ১৮টি লেভেল)" data-en="MBBH VIP Membership Plans (G0–M3 • 18 Levels)">MBBH ভিআইপি মেম্বারশিপ প্ল্যান (G0–M3 • ১৮টি লেভেল)</h2>
+                    <p style="font-size:12.5px; color:var(--text-secondary);" data-bn="ইন্টার্নশিপ G0 সহ মোট ১৮টি অফিসিয়াল লেভেল (G0–G2, S1–S3, V1–V3, C1–C3, K1–K3, M1–M3)। পর্যাপ্ত ব্যালেন্স থাকলে ৩৬৫-দিনের VIP চুক্তি সক্রিয় করুন।" data-en="18 Official Tiers including G0 Internship (G0–G2, S1–S3, V1–V3, C1–C3, K1–K3, M1–M3). Activate a 365-day VIP contract directly using your balance.">
+                        ইন্টার্নশিপ G0 সহ মোট ১৮টি অফিসিয়াল লেভেল (G0–G2, S1–S3, V1–V3, C1–C3, K1–K3, M1–M3)। পর্যাপ্ত ব্যালেন্স থাকলে ৩৬৫-দিনের VIP চুক্তি সক্রিয় করুন।
+                    </p>
+                </div>
+                <div id="vip-grid" class="vip-cards-list"></div>
+            </section>
+
+            <!-- WALLET TAB -->
+            <section id="panel-wallet" class="tab-panel">
+                <div class="grid-3" style="margin-bottom: 14px;">
+                    <!-- BIND WALLET -->
+                    <div class="card">
+                        <h3 style="font-size:16px; color:var(--gold); margin-bottom:10px;" data-bn="১. উত্তোলন ওয়ালেট ও পিন সেটআপ" data-en="1. Bind Wallet & 6-Digit PIN">১. উত্তোলন ওয়ালেট ও পিন সেটআপ</h3>
+                        <form onsubmit="handleBindWallet(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="bind-type" data-bn="ওয়ালেট মাধ্যম" data-en="Wallet Provider">ওয়ালেট মাধ্যম</label>
+                                <select id="bind-type" class="form-control">
+                                    <option value="bKash">bKash (বিকাশ)</option>
+                                    <option value="Nagad">Nagad (নগদ)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bind-number" data-bn="১১-সংখ্যার ওয়ালেট নম্বর" data-en="11-Digit Wallet Number">১১-সংখ্যার ওয়ালেট নম্বর</label>
+                                <input id="bind-number" type="tel" maxlength="11" inputmode="numeric" class="form-control" placeholder="017XXXXXXXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bind-name" data-bn="অ্যাকাউন্টের নাম (ঐচ্ছিক)" data-en="Account Holder Name (Optional)">অ্যাকাউন্টের নাম (ঐচ্ছিক)</label>
+                                <input id="bind-name" type="text" maxlength="60" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bind-pin" data-bn="৬-সংখ্যার পেমেন্ট পিন" data-en="6-Digit Payment PIN">৬-সংখ্যার পেমেন্ট পিন</label>
+                                <input id="bind-pin" type="password" maxlength="6" inputmode="numeric" class="form-control" placeholder="123456" required>
+                            </div>
+                            <button id="btn-bind" type="submit" class="btn btn-outline btn-block" data-bn="ওয়ালেট সংযুক্ত করুন" data-en="Save Wallet & PIN">ওয়ালেট সংযুক্ত করুন</button>
+                        </form>
+                    </div>
+
+                    <!-- RECHARGE (2-STEP GATEWAY FLOW) -->
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                            <h3 style="font-size:16px; color:var(--gold);" data-bn="২. রিচার্জ ওয়ালেট (Recharge)" data-en="2. Recharge Wallet">২. রিচার্জ ওয়ালেট (Recharge)</h3>
+                            <span id="rch-cur-balance" style="font-size:11.5px; color:var(--text-secondary);">৳0.00</span>
+                        </div>
+                        <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:8px;" data-bn="১. পেমেন্ট মেথড নির্বাচন করুন" data-en="1. Select Payment Method">১. পেমেন্ট মেথড নির্বাচন করুন</div>
+                        <div class="rch-method-grid" role="radiogroup" aria-label="Payment method">
+                            <button type="button" id="rch-card-bkash" class="rch-method-card" onclick="selectRechargeMethod('bKash')">
+                                <div class="rch-method-badge bkash">b</div>
+                                <div style="font-size:14px; font-weight:800;">bKash</div>
+                                <div style="font-size:11px; color:var(--text-secondary);" data-bn="সেন্ড মানি" data-en="Send Money">সেন্ড মানি</div>
+                            </button>
+                            <button type="button" id="rch-card-nagad" class="rch-method-card active-nagad" onclick="selectRechargeMethod('Nagad')">
+                                <div class="rch-method-badge nagad">ন</div>
+                                <div style="font-size:14px; font-weight:800;">Nagad</div>
+                                <div style="font-size:11px; color:var(--text-secondary);" data-bn="সেন্ড মানি" data-en="Send Money">সেন্ড মানি</div>
+                            </button>
+                        </div>
+
+                        <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:8px;" data-bn="রিচার্জ পরিমাণ নির্বাচন করুন (৳৮৫০ - ৳২,৫০০,০০০)" data-en="Select Recharge Amount (৳850 - ৳2,500,000)">রিচার্জ পরিমাণ নির্বাচন করুন (৳৮৫০ - ৳২,৫০০,০০০)</div>
+                        <div id="rch-preset-grid" class="rch-preset-grid"></div>
+
+                        <form onsubmit="handleRechargeProceed(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="rch-amount" data-bn="অথবা পছন্দের পরিমাণ লিখুন (টাকা):" data-en="Or Enter Custom Amount (BDT):">অথবা পছন্দের পরিমাণ লিখুন (টাকা):</label>
+                                <input id="rch-amount" type="number" min="850" max="2500000" step="1" class="form-control" value="1200" placeholder="Min ৳850 - Max ৳2,500,000" oninput="onRechargeAmountInput(this.value)" required>
+                            </div>
+                            <button id="btn-recharge" type="submit" class="btn btn-block btn-rch-nagad">রিচার্জ করুন ৳১,২০০</button>
+                        </form>
+                    </div>
+
+                    <!-- WITHDRAW -->
+                    <div class="card">
+                        <h3 style="font-size:16px; color:var(--gold); margin-bottom:10px;" data-bn="৩. ব্যালেন্স উত্তোলন (Withdraw)" data-en="3. Request Withdrawal">৩. ব্যালেন্স উত্তোলন (Withdraw)</h3>
+                        <div id="wd-holiday-banner" class="holiday-banner"></div>
+                        <p id="wd-wallet-note" style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">—</p>
+                        <form onsubmit="handleWithdraw(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="wd-amount" data-bn="উত্তোলনের পরিমাণ (সর্বনিম্ন ৳৩৫০ • VIP 1+)" data-en="Amount (Min ৳350 • VIP 1+)">উত্তোলনের পরিমাণ (সর্বনিম্ন ৳৩৫০ • VIP 1+)</label>
+                                <input id="wd-amount" type="number" min="350" max="2500000" step="1" class="form-control" placeholder="350" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="wd-pin" data-bn="৬-সংখ্যার পেমেন্ট পিন" data-en="6-Digit Payment PIN">৬-সংখ্যার পেমেন্ট পিন</label>
+                                <input id="wd-pin" type="password" maxlength="6" inputmode="numeric" class="form-control" placeholder="123456" required>
+                            </div>
+                            <button id="btn-withdraw" type="submit" class="btn btn-gold btn-block" data-bn="উত্তোলন সম্পূর্ণ করুন" data-en="Complete Withdrawal">উত্তোলন সম্পূর্ণ করুন</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size:16px; color:var(--gold); margin-bottom:10px;" data-bn="লেনদেনের ইতিহাস (Transaction Ledger)" data-en="Transaction History Ledger">লেনদেনের ইতিহাস (Transaction Ledger)</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-bn="তারিখ" data-en="Date">তারিখ</th>
+                                    <th data-bn="ধরন" data-en="Type">ধরন</th>
+                                    <th data-bn="মাধ্যম" data-en="Method">মাধ্যম</th>
+                                    <th data-bn="পরিমাণ" data-en="Amount">পরিমাণ</th>
+                                    <th>TrxID</th>
+                                    <th data-bn="অবস্থা" data-en="Status">অবস্থা</th>
+                                    <th data-bn="নোট" data-en="Note">নোট</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEAM TAB -->
+            <section id="panel-team" class="tab-panel">
+                <div class="card-gold" style="margin-bottom: 14px;">
+                    <h2 style="font-size:18px; color:var(--gold); margin-bottom:6px;" data-bn="আপনার আমন্ত্রণ ও রেফারেল লিংক" data-en="Your Referral & Team Link">আপনার আমন্ত্রণ ও রেফারেল লিংক</h2>
+                    <div style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">
+                        <span data-bn="রেফারেল কোড:" data-en="Referral Code:">রেফারেল কোড:</span>
+                        <span id="team-ref-code" class="mono">—</span>
+                    </div>
+                    <div class="copy-row" style="background:var(--bg-input); border:1px solid var(--border); padding:10px; border-radius:10px;">
+                        <span id="team-ref-link" class="mono" style="font-size:12px;">—</span>
+                        <button type="button" class="btn btn-gold btn-sm" onclick="copyText(document.getElementById('team-ref-link').textContent)" data-bn="লিংক কপি করুন" data-en="Copy Link">লিংক কপি করুন</button>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-bottom: 14px;">
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="লেভেল ১ সদস্য (১০%)" data-en="Tier 1 Members (10%)">লেভেল ১ সদস্য (১০%)</div>
+                        <div class="stat-value" id="team-t1">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="লেভেল ২ সদস্য (৫%)" data-en="Tier 2 Members (5%)">লেভেল ২ সদস্য (৫%)</div>
+                        <div class="stat-value" id="team-t2">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label" data-bn="লেভেল ৩ সদস্য (২%)" data-en="Tier 3 Members (2%)">লেভেল ৩ সদস্য (২%)</div>
+                        <div class="stat-value" id="team-t3">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size:16px; color:var(--gold); margin-bottom:10px;" data-bn="টিম সদস্য তালিকা" data-en="Referred Team Members">টিম সদস্য তালিকা</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-bn="সদস্য" data-en="Member">সদস্য</th>
+                                    <th data-bn="স্তর" data-en="Tier">স্তর</th>
+                                    <th>VIP</th>
+                                    <th data-bn="মোট রিচার্জ" data-en="Recharged">মোট রিচার্জ</th>
+                                    <th data-bn="কমিশন" data-en="Commission">কমিশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="team-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- SATURDAY WEEKLY HOLIDAY NOTICE MODAL -->
+    <div id="holiday-notice-modal" class="mbbh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="holiday-modal-title" onclick="if (event.target === this) closeHolidayModal()">
+        <div class="mbbh-modal-card">
+            <div class="holiday-emoji">🏖️</div>
+            <div class="badge badge-pending" style="margin-bottom:8px;" id="holiday-modal-badge">শনিবার • সাপ্তাহিক ছুটির দিন</div>
+            <h2 id="holiday-modal-title" style="font-size:20px; font-weight:800; color:#0E78FF; margin-bottom:4px;">আজ সাপ্তাহিক ছুটির দিন (শনিবার)</h2>
+            <div id="holiday-modal-reason" style="font-size:12.5px; font-weight:700; color:#B91C1C; margin-bottom:10px;"></div>
+            <p id="holiday-modal-body" style="font-size:13px; color:#334155; line-height:1.65;"></p>
+            <div class="holiday-pill-row">
+                <div class="holiday-pill-item" id="holiday-pill-paused" style="color:#B91C1C; background:#FEF2F2; border-color:#FECACA;"></div>
+                <div class="holiday-pill-item" id="holiday-pill-active" style="color:#047857; background:#ECFDF5; border-color:#A7F3D0;"></div>
+            </div>
+            <button type="button" id="holiday-modal-close-btn" class="btn btn-gold btn-block" onclick="closeHolidayModal()">ঠিক আছে, বুঝতে পেরেছি</button>
+        </div>
+    </div>
+
+    <!-- OFFICIAL BLUE ENTRY NOTICE MODAL (XMG-Inspired Music Banner & Large Bold Layout, MBBH Data Only) -->
+    <div id="official-notice-modal" class="mbbh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notice-modal-title" onclick="if (event.target === this) closeOfficialNoticeModal()">
+        <div class="notice-blue-wrap">
+            <div class="notice-blue-card">
+                <div class="notice-music-hero">
+                    <div class="notice-notes-row"><span>♫</span><span>♪</span><span>♬</span></div>
+                    <div class="notice-hero-flex">
+                        <svg width="46" height="60" viewBox="0 0 46 60" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                            <rect x="10" y="51" width="26" height="6" rx="3" fill="#334155"/>
+                            <line x1="23" y1="40" x2="23" y2="51" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M8 22 C8 40, 38 40, 38 22" stroke="#1E3A8A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            <rect x="12" y="4" width="22" height="33" rx="11" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+                            <line x1="16" y1="12" x2="30" y2="12" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="16" y1="17" x2="30" y2="17" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="16" y1="22" x2="30" y2="22" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="16" y1="27" x2="30" y2="27" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div style="flex:1; text-align:center;">
+                            <div id="notice-modal-title" class="notice-big-title" data-bn="ইভেন্ট নোটিশ" data-en="Event Notice">ইভেন্ট নোটিশ</div>
+                            <span class="notice-brand-ribbon">MBBH KOBALT Music Group</span>
+                        </div>
+                        <svg width="56" height="48" viewBox="0 0 56 48" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                            <rect x="13" y="4" width="30" height="12" rx="4" stroke="#1E3A8A" stroke-width="3.5" fill="none"/>
+                            <rect x="3" y="13" width="50" height="32" rx="6" fill="#3B82F6" stroke="#1E3A8A" stroke-width="2.2"/>
+                            <circle cx="14" cy="29" r="7.5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+                            <circle cx="14" cy="29" r="2.3" fill="#94A3B8"/>
+                            <circle cx="42" cy="29" r="7.5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+                            <circle cx="42" cy="29" r="2.3" fill="#94A3B8"/>
+                            <rect x="23" y="22" width="10" height="14" rx="2.5" fill="#1E293B"/>
+                            <rect x="24.5" y="25" width="7" height="6" rx="1" fill="#93C5FD"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="official-notice-body"></div>
+                <button type="button" class="btn btn-block" style="background:#FFFFFF; color:#0A5CE8; font-weight:900; font-size:14.5px;" onclick="closeOfficialNoticeModal()" data-bn="ঠিক আছে, বুঝতে পেরেছি" data-en="I Understand & Accept">ঠিক আছে, বুঝতে পেরেছি</button>
+            </div>
+            <button type="button" class="notice-close-circle" aria-label="Close notice" onclick="closeOfficialNoticeModal()">✕</button>
+        </div>
+    </div>
+
+    <div id="mbbh-reward-float-layer" aria-hidden="true"></div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/banner-carousel.js"></script>
+    <script>
+        const MIN_LISTEN_SECONDS = 30;
+        let dashState = null;
+        const trackTimers = new Map();
+        let selectedTaskTrackId = null;
+        let showMyTasksOnly = false;
+        let activeAudioEl = null;
+        let activeTrackPlaying = null;
+        let claimingTrackId = null;
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatTk(amount) {
+            return `৳${Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function showDashAlert(msg, type = 'info') {
+            const box = document.getElementById('dash-alert');
+            box.className = `alert alert-${type} show`;
+            box.textContent = msg;
+        }
+
+        function hideDashAlert() {
+            const box = document.getElementById('dash-alert');
+            box.className = 'alert';
+            box.textContent = '';
+        }
+
+        function pickApiMsg(data, fallbackBn, fallbackEn) {
+            if (MBBH_I18N.getLang() === 'en') return data?.messageEn || data?.message || fallbackEn;
+            return data?.message || data?.messageEn || fallbackBn;
+        }
+
+        function switchDashTab(tabName) {
+            if (tabName !== 'tasks' && selectedTaskTrackId) {
+                stopAudio(false);
+                selectedTaskTrackId = null;
+            }
+            document.querySelectorAll('.nav-pill').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.tab-panel').forEach((panel) => {
+                panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+            });
+            if (tabName === 'tasks' && dashState) {
+                renderTracks();
+            }
+        }
+
+        function formatDuration(sec) {
+            const total = Math.max(0, Math.floor(Number(sec || 0)));
+            const mins = Math.floor(total / 60);
+            const rem = total % 60;
+            return `${mins}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function getDhakaMidnightCountdown() {
+            try {
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Dhaka',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).format(now).split(':').map(Number);
+                const elapsedSec = parts[0] * 3600 + parts[1] * 60 + parts[2];
+                const rem = Math.max(0, 86400 - elapsedSec);
+                const h = Math.floor(rem / 3600);
+                const m = Math.floor((rem % 3600) / 60);
+                const s = rem % 60;
+                return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            } catch {
+                return '00:00:00';
+            }
+        }
+
+        function stopAudio(shouldRender = false) {
+            if (activeAudioEl) {
+                try {
+                    activeAudioEl.pause();
+                    activeAudioEl.src = '';
+                } catch {}
+                activeAudioEl = null;
+            }
+            if (activeTrackPlaying && trackTimers.has(activeTrackPlaying)) {
+                const st = trackTimers.get(activeTrackPlaying);
+                if (st.intervalId) {
+                    clearInterval(st.intervalId);
+                    st.intervalId = null;
+                }
+                st.playing = false;
+            }
+            activeTrackPlaying = null;
+            if (shouldRender) {
+                renderTracks();
+            }
+        }
+
+        function isDhakaSaturdayClient() {
+            try {
+                const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', weekday: 'short' }).format(new Date());
+                return wd === 'Sat';
+            } catch {
+                return false;
+            }
+        }
+
+        function isUserOnHoliday() {
+            const u = dashState?.user;
+            if (!u || Number(u.vipTier || 0) <= 0) {
+                return false;
+            }
+            if (dashState?.holiday && typeof dashState.holiday.isHolidayForUser === 'boolean') {
+                return dashState.holiday.isHolidayForUser;
+            }
+            return isDhakaSaturdayClient();
+        }
+
+        function showHolidayModal(context = 'music', apiData = null) {
+            const isEn = MBBH_I18N.getLang() === 'en';
+            document.getElementById('holiday-modal-badge').textContent = isEn
+                ? 'Saturday • Weekly Family Holiday'
+                : 'শনিবার • সাপ্তাহিক ছুটির দিন';
+            document.getElementById('holiday-modal-title').textContent = isEn
+                ? 'Today Is Weekly Holiday (Saturday)'
+                : 'আজ সাপ্তাহিক ছুটির দিন (শনিবার)';
+            document.getElementById('holiday-modal-reason').textContent = context === 'withdraw'
+                ? (isEn ? 'Withdrawals are paused for VIP members today' : 'আজ ভিআইপি সদস্যদের টাকা উত্তোলন স্থগিত রয়েছে')
+                : (isEn ? 'Music playback & tasks are paused for VIP members today' : 'আজ ভিআইপি সদস্যদের মিউজিক প্লে ও কাজ স্থগিত রয়েছে');
+
+            const defaultBn = 'আপনার পরিবার ও প্রিয়জনদের সাথে ঘোরাফেরা এবং আনন্দময় সময় কাটানোর জন্য প্রতি শনিবার MBBH-এর আনুষ্ঠানিক ভিআইপি সদস্যদের সাপ্তাহিক ছুটির দিন। আজকের জন্য মিউজিক টাস্ক এবং উত্তোলন স্থগিত রাখা হয়েছে এবং আগামীকাল (রবিবার) থেকে পুনরায় চালু হবে।';
+            const defaultEn = 'Every Saturday is MBBH’s weekly holiday so official VIP members can travel and enjoy joyful time with their family. Music tasks and withdrawals are paused today and resume on Sunday.';
+            const bodyText = isEn
+                ? (apiData?.messageEn || dashState?.holiday?.messageEn || defaultEn)
+                : (apiData?.message || dashState?.holiday?.messageBn || defaultBn);
+            document.getElementById('holiday-modal-body').textContent = bodyText;
+
+            document.getElementById('holiday-pill-paused').textContent = isEn
+                ? '⏸️ Paused Today (VIP Only): Music Play & Withdrawals'
+                : '⏸️ আজ স্থগিত (VIP সদস্য): মিউজিক প্লে / টাস্ক ও টাকা উত্তোলন';
+            document.getElementById('holiday-pill-active').textContent = isEn
+                ? '✅ Active Today: Recharge, VIP Upgrade, Lottery, Team & Internship Free Work'
+                : '✅ আজ চালু আছে: রিচার্জ, VIP আপগ্রেড, লটারি, টিম ও ইন্টার্নশিপ ফ্রি কাজ';
+            document.getElementById('holiday-modal-close-btn').textContent = isEn
+                ? 'Okay, Got It'
+                : 'ঠিক আছে, বুঝতে পেরেছি';
+
+            document.getElementById('holiday-notice-modal').classList.add('open');
+        }
+
+        function closeHolidayModal() {
+            document.getElementById('holiday-notice-modal').classList.remove('open');
+        }
+
+        function renderHolidayBanners() {
+            const onHoliday = isUserOnHoliday();
+            const tasksBanner = document.getElementById('tasks-holiday-banner');
+            const wdBanner = document.getElementById('wd-holiday-banner');
+            if (!tasksBanner || !wdBanner) return;
+
+            if (onHoliday) {
+                const msg = MBBH_I18N.pick(
+                    '🏖️ আজ শনিবার — ভিআইপি সদস্যদের সাপ্তাহিক ছুটির দিন! পরিবারের সাথে আনন্দময় সময় কাটানোর জন্য আজ মিউজিক কাজ ও উত্তোলন স্থগিত থাকবে (রবিবার পুনরায় চালু হবে)।',
+                    '🏖️ Happy Saturday — Weekly VIP Holiday! Music tasks and withdrawals are paused today so you can enjoy time with your family (resumes Sunday).'
+                );
+                tasksBanner.textContent = msg;
+                tasksBanner.classList.add('show');
+                wdBanner.textContent = msg;
+                wdBanner.classList.add('show');
+            } else {
+                tasksBanner.classList.remove('show');
+                tasksBanner.textContent = '';
+                wdBanner.classList.remove('show');
+                wdBanner.textContent = '';
+            }
+        }
+
+        function playOneShotCoinChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const notes = [880, 1174.66, 1567.98];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const start = ctx.currentTime + idx * 0.08;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.11, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.25);
+                });
+                setTimeout(() => { try { ctx.close(); } catch {} }, 900);
+            } catch {}
+        }
+
+        function showSuccessToast(rewardAmount) {
+            const existing = document.getElementById('mbbh-task-success-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'mbbh-task-success-toast';
+            toast.className = 'mbbh-success-toast';
+            toast.textContent = `${MBBH_I18N.pick('সফল', 'Success')} +৳${Number(rewardAmount || 0).toFixed(2)}`;
+            document.body.appendChild(toast);
+            setTimeout(() => { try { toast.remove(); } catch {} }, 1500);
+        }
+
+        function launchOneShotRewardFloat(rewardAmount) {
+            const layer = document.getElementById('mbbh-reward-float-layer');
+            if (!layer) return;
+            layer.innerHTML = '';
+
+            const badge = document.createElement('div');
+            badge.className = 'reward-float-badge';
+            badge.textContent = MBBH_I18N.pick(
+                `💰 +৳${Number(rewardAmount || 0).toFixed(0)} পুরস্কৃত!`,
+                `💰 +৳${Number(rewardAmount || 0).toFixed(0)} Credited!`
+            );
+            badge.addEventListener('animationend', () => badge.remove(), { once: true });
+            layer.appendChild(badge);
+
+            const icons = ['🎉', '৳', '✨', '🎊', '⭐', '💰', '৳', '✨', '🎉', '⭐'];
+            icons.forEach((sym, i) => {
+                const el = document.createElement('span');
+                el.className = 'reward-float-particle';
+                el.textContent = sym;
+                el.style.left = `${8 + ((i * 9.1) % 84)}%`;
+                el.style.setProperty('--delay', `${(i % 5) * 0.09}s`);
+                el.style.setProperty('--dur', `${1.9 + (i % 4) * 0.22}s`);
+                el.addEventListener('animationend', () => el.remove(), { once: true });
+                layer.appendChild(el);
+            });
+
+            setTimeout(() => {
+                if (layer) layer.innerHTML = '';
+            }, 3100);
+        }
+
+        function toggleMyTasksView() {
+            showMyTasksOnly = !showMyTasksOnly;
+            renderTracks();
+        }
+
+        function closeTaskDetails() {
+            stopAudio(false);
+            selectedTaskTrackId = null;
+            renderTracks();
+        }
+
+        function openTaskDetails(trackId) {
+            hideDashAlert();
+            if (!dashState) return;
+            const u = dashState.user;
+            if (Number(u.vipTier || 0) === 0 && Number(u.vipExpireDays || 0) <= 0) {
+                showDashAlert(MBBH_I18N.pick('২ দিনের ফ্রি ট্রায়ালের মেয়াদ শেষ! কাজ চালিয়ে যেতে ভিআইপি আপগ্রেড করুন।', '2-day Free Trial expired! Upgrade to VIP to continue.'), 'error');
+                switchDashTab('vip');
+                return;
+            }
+            if (isUserOnHoliday()) {
+                stopAudio();
+                showHolidayModal('music');
+                return;
+            }
+            const track = (dashState.dailyTracks || []).find((t) => t.id === trackId);
+            if (!track) return;
+            if (track.isCompleted) {
+                showDashAlert(MBBH_I18N.pick('এই টাস্কটি আজ ইতিমধ্যেই সম্পন্ন হয়েছে!', 'This task is already completed today!'), 'info');
+                return;
+            }
+            const plan = (dashState.vipPlans || []).find((p) => p.tier === u.vipTier) || { dailyTasks: 4 };
+            if (Number(u.completedTasksToday || 0) >= Number(plan.dailyTasks || 4)) {
+                showDashAlert(MBBH_I18N.pick('আজকের সকল টাস্ক সম্পন্ন হয়েছে! রাত ১২:০০ টায় নতুন টাস্ক আসবে।', 'All today’s tasks completed! New tasks arrive at midnight.'), 'info');
+                return;
+            }
+
+            selectedTaskTrackId = trackId;
+            renderTracks();
+            startTrackPlayback(trackId);
+        }
+
+        function startTrackPlayback(trackId) {
+            if (isUserOnHoliday()) {
+                stopAudio();
+                showHolidayModal('music');
+                return;
+            }
+            const track = (dashState?.dailyTracks || []).find((t) => t.id === trackId);
+            if (!track || !track.audioUrl || track.isCompleted) return;
+
+            stopAudio(false);
+
+            const state = trackTimers.get(trackId) || { seconds: 0, playing: false, intervalId: null };
+            const audio = new Audio(track.audioUrl);
+            audio.preload = 'auto';
+            audio.loop = true;
+            activeAudioEl = audio;
+            activeTrackPlaying = trackId;
+            state.playing = true;
+
+            const resumeAt = Math.min(Math.max(0, state.seconds), Math.max(0, Number(track.durationSeconds || 180) - 2));
+            audio.addEventListener('loadedmetadata', () => {
+                if (resumeAt > 0 && Number.isFinite(audio.duration) && resumeAt < audio.duration - 1) {
+                    try { audio.currentTime = resumeAt; } catch {}
+                }
+            }, { once: true });
+            audio.addEventListener('ended', () => {
+                stopAudio(true);
+            }, { once: true });
+            audio.addEventListener('error', () => {
+                stopAudio(true);
+                showDashAlert(MBBH_I18N.pick('মিউজিক ফাইল লোড করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'Could not load music file. Please try again.'), 'error');
+            }, { once: true });
+
+            audio.play().catch(() => {
+                stopAudio(true);
+                showDashAlert(MBBH_I18N.pick('অডিও চালু করতে প্লে বোতামে ট্যাপ করুন।', 'Tap the play button to start audio playback.'), 'info');
+            });
+
+            let lastSyncMs = Date.now();
+            state.intervalId = setInterval(() => {
+                if (!activeAudioEl || activeTrackPlaying !== trackId) return;
+                if (activeAudioEl.paused || activeAudioEl.ended) {
+                    lastSyncMs = Date.now();
+                    return;
+                }
+                const nowMs = Date.now();
+                const delta = (nowMs - lastSyncMs) / 1000;
+                lastSyncMs = nowMs;
+                const prevUnlocked = state.seconds >= MIN_LISTEN_SECONDS;
+                state.seconds = Math.min(
+                    Number(track.durationSeconds || 600),
+                    state.seconds + (delta >= 0.8 ? 1 : 0)
+                );
+                const nowUnlocked = state.seconds >= MIN_LISTEN_SECONDS;
+                if (!prevUnlocked && nowUnlocked) {
+                    // Unlock the two bottom buttons (Play Later & Submit for Review) immediately at 30s
+                    renderTracks();
+                } else {
+                    updateTrackDetailsLive(track, state);
+                }
+            }, 1000);
+
+            trackTimers.set(trackId, state);
+            updateTrackDetailsLive(track, state);
+            const discEl = document.getElementById('task-vinyl-img');
+            if (discEl) discEl.classList.add('spinning');
+            const toggleBtn = document.getElementById('task-player-toggle-btn');
+            if (toggleBtn) toggleBtn.textContent = '⏸';
+        }
+
+        function updateTrackDetailsLive(track, st) {
+            const totalDur = Math.max(30, Number(track.durationSeconds || 180));
+            const curEl = document.getElementById('task-player-cur-time');
+            if (curEl) curEl.textContent = formatDuration(st.seconds);
+
+            const trackFillEl = document.getElementById('task-player-progress-fill');
+            if (trackFillEl) {
+                trackFillEl.style.width = `${Math.min(100, (st.seconds / totalDur) * 100).toFixed(1)}%`;
+            }
+
+            const gateFillEl = document.getElementById('task-gate-progress-fill');
+            if (gateFillEl) {
+                gateFillEl.style.width = `${Math.min(100, (st.seconds / MIN_LISTEN_SECONDS) * 100).toFixed(1)}%`;
+            }
+
+            const listenedEl = document.getElementById('task-currently-listened');
+            if (listenedEl) {
+                listenedEl.textContent = MBBH_I18N.pick(
+                    `বর্তমানে ${st.seconds} সেকেন্ড শোনা হয়েছে`,
+                    `Currently listened for ${st.seconds} seconds`
+                );
+            }
+
+            const gateHintEl = document.getElementById('task-gate-hint');
+            if (gateHintEl && st.seconds < MIN_LISTEN_SECONDS) {
+                const rem = MIN_LISTEN_SECONDS - st.seconds;
+                gateHintEl.textContent = MBBH_I18N.pick(
+                    `আর ${rem} সেকেন্ড শোনার পর নিচের বাটনগুলো প্রদর্শিত হবে...`,
+                    `Action buttons appear after ${rem} more seconds...`
+                );
+            }
+        }
+
+        async function claimTrack(trackId) {
+            hideDashAlert();
+            if (claimingTrackId) return;
+            if (isUserOnHoliday()) {
+                stopAudio();
+                showHolidayModal('music');
+                return;
+            }
+            const timer = trackTimers.get(trackId) || { seconds: 0 };
+            if (timer.seconds < MIN_LISTEN_SECONDS) {
+                return showDashAlert(MBBH_I18N.pick('কমপক্ষে ৩০ সেকেন্ড গান শুনুন, তারপর সাবমিট করুন।', 'Listen for at least 30 seconds before submitting.'), 'error');
+            }
+
+            const listenedSeconds = timer.seconds;
+            claimingTrackId = trackId;
+            stopAudio(false);
+            renderTracks();
+
+            try {
+                const res = await MBBH_API.completeTask({ trackId, rating: 5, listenSeconds: listenedSeconds });
+                if (res.ok && res.data.success) {
+                    trackTimers.delete(trackId);
+                    selectedTaskTrackId = null;
+                    playOneShotCoinChime();
+                    showSuccessToast(res.data.reward);
+                    launchOneShotRewardFloat(res.data.reward);
+                    showDashAlert(pickApiMsg(res.data, 'টাস্ক সম্পন্ন হয়েছে!', 'Task completed!'), 'success');
+                    await loadDashboard(false);
+                } else {
+                    if (res.data?.code === 'WEEKLY_HOLIDAY_SATURDAY') {
+                        showHolidayModal('music', res.data);
+                    }
+                    showDashAlert(pickApiMsg(res.data, 'টাস্ক জমা দেওয়া যায়নি।', 'Could not complete task.'), 'error');
+                }
+            } finally {
+                claimingTrackId = null;
+                renderTracks();
+            }
+        }
+
+        function renderTracks() {
+            if (!dashState) return;
+            const user = dashState.user;
+            const plan = (dashState.vipPlans || []).find((p) => p.tier === user.vipTier) || { dailyTasks: 4, rewardPerTask: 20, codeName: 'Internship' };
+            const allTracks = dashState.dailyTracks || [];
+            const remainingTasks = Math.max(0, Number(plan.dailyTasks || 4) - Number(user.completedTasksToday || 0));
+            const rewardStr = Number(plan.rewardPerTask || 20).toFixed(2);
+            const container = document.getElementById('tracks-list');
+            if (!container) return;
+
+            // Screen 2: Task Details & Rotating Disc Player
+            if (selectedTaskTrackId) {
+                const track = allTracks.find((t) => t.id === selectedTaskTrackId);
+                if (!track) {
+                    selectedTaskTrackId = null;
+                } else {
+                    const st = trackTimers.get(track.id) || { seconds: 0, playing: false };
+                    const totalDur = Math.max(30, Number(track.durationSeconds || 180));
+                    const is30sReady = st.seconds >= MIN_LISTEN_SECONDS;
+                    const durPct = Math.min(100, (st.seconds / totalDur) * 100).toFixed(1);
+                    const gatePct = Math.min(100, (st.seconds / MIN_LISTEN_SECONDS) * 100).toFixed(1);
+                    const remSec = Math.max(0, MIN_LISTEN_SECONDS - st.seconds);
+                    const coverUrl = track.coverUrl || 'images/tracks/track_01.jpg';
+                    const isSubmitting = claimingTrackId === track.id;
+
+                    container.innerHTML = `
+                        <div class="task-details-shell" data-track-id="${escapeHtml(track.id)}">
+                            <div class="task-hall-topbar">
+                                <button type="button" class="task-topbar-btn" onclick="closeTaskDetails()" aria-label="Back">‹</button>
+                                <div class="task-topbar-title">${MBBH_I18N.pick('টাস্কের বিবরণ', 'Task Details')}</div>
+                                <span style="width:44px;"></span>
+                            </div>
+                            <div class="task-details-body">
+                                <div class="task-vinyl-wrap">
+                                    <img id="task-vinyl-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(track.title)}" class="task-vinyl-img ${st.playing ? 'spinning' : ''}">
+                                    <div class="task-vinyl-spindle"></div>
+                                </div>
+
+                                <div class="task-player-bar">
+                                    <button type="button" id="task-player-toggle-btn" class="task-player-toggle-btn"
+                                        onclick="${st.playing ? 'stopAudio(true);' : `startTrackPlayback('${escapeHtml(track.id)}')`}"
+                                        aria-label="Play or pause">${st.playing ? '⏸' : '▶'}</button>
+                                    <span id="task-player-cur-time" class="mono" style="font-size:12px; color:#334155;">${formatDuration(st.seconds)}</span>
+                                    <div class="task-player-progress-track">
+                                        <div id="task-player-progress-fill" class="task-player-progress-fill" style="width:${durPct}%;"></div>
+                                    </div>
+                                    <span class="mono" style="font-size:12px; color:#334155;">${formatDuration(totalDur)}</span>
+                                </div>
+
+                                <div class="task-meta-block">
+                                    <div>
+                                        <div class="task-meta-lbl">${MBBH_I18N.pick('গানের নাম', 'Song Title')}</div>
+                                        <div class="task-meta-val">${escapeHtml(track.title)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="task-meta-lbl">${MBBH_I18N.pick('শিল্পী', 'Artist')}</div>
+                                        <div style="font-size:14px; font-weight:700; color:#1E293B;">${escapeHtml(track.artist)}</div>
+                                    </div>
+                                    <div>
+                                        <div class="task-meta-lbl">${MBBH_I18N.pick('গানের ভূমিকা', 'Song Introduction')}</div>
+                                        <div class="task-meta-intro">${escapeHtml(track.songIntro || track.genre)}</div>
+                                    </div>
+                                </div>
+
+                                <div class="task-req-box">
+                                    <div class="task-req-row">
+                                        <span style="color:#475569;">${MBBH_I18N.pick('টাস্কের প্রয়োজনীয়তা', 'Requirements')}</span>
+                                        <span style="font-weight:700; color:#0F172A;">${MBBH_I18N.pick('৩০ সেকেন্ড শোনার প্রয়োজন', 'Listen for 30 seconds')}</span>
+                                    </div>
+                                    <div class="task-req-row">
+                                        <span style="color:#475569;">${MBBH_I18N.pick('টাস্ক পুরস্কার', 'Reward')}</span>
+                                        <span style="font-size:18px; font-weight:900; color:#0E78FF;">৳ ${rewardStr}</span>
+                                    </div>
+                                    <div id="task-currently-listened" style="font-size:13px; font-weight:700; color:${is30sReady ? '#059669' : '#1E293B'};">
+                                        ${MBBH_I18N.pick(`বর্তমানে ${st.seconds} সেকেন্ড শোনা হয়েছে`, `Currently listened for ${st.seconds} seconds`)}
+                                    </div>
+                                </div>
+
+                                ${!is30sReady ? `
+                                    <div class="task-gate-progress-wrap">
+                                        <div class="progress-track"><div id="task-gate-progress-fill" class="progress-fill" style="width:${gatePct}%;"></div></div>
+                                        <div id="task-gate-hint" style="font-size:11.5px; color:#64748B;">
+                                            ${MBBH_I18N.pick(`আর ${remSec} সেকেন্ড শোনার পর নিচের বাটনগুলো প্রদর্শিত হবে...`, `Action buttons appear after ${remSec} more seconds...`)}
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <div class="task-dual-actions">
+                                        <button type="button" class="btn btn-play-later" onclick="closeTaskDetails()">
+                                            ${MBBH_I18N.pick('পরে রেট করুন', 'Play Later')}
+                                        </button>
+                                        <button type="button" class="btn btn-submit-review" ${isSubmitting ? 'disabled' : ''} onclick="claimTrack('${escapeHtml(track.id)}')">
+                                            ${isSubmitting ? MBBH_I18N.pick('জমা হচ্ছে...', 'Submitting...') : MBBH_I18N.pick('পর্যালোচনার জন্য জমা দিন', 'Submit for Review')}
+                                        </button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+            }
+
+            // Screen 1: Task Hall (Single-Column Wide Thumbnail Cards + Bottom Royal Blue Price Bar)
+            const visibleTracks = showMyTasksOnly ? allTracks.filter((t) => t.isCompleted) : allTracks;
+            const cardsHtml = visibleTracks.length === 0
+                ? `<div style="text-align:center; padding:36px 16px; color:#64748B; font-size:13.5px;">${MBBH_I18N.pick('আজ এখনো কোনো টাস্ক সম্পন্ন হয়নি।', 'No tasks completed today yet.')}</div>`
+                : visibleTracks.map((t) => {
+                    const coverUrl = t.coverUrl || 'images/tracks/track_01.jpg';
+                    return `
+                        <div class="task-hall-card" data-track-id="${escapeHtml(t.id)}" onclick="openTaskDetails('${escapeHtml(t.id)}')">
+                            <div class="task-hall-thumb-wrap">
+                                <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(t.title)}" loading="lazy">
+                                ${t.isCompleted ? `
+                                    <div class="task-hall-completed-overlay">
+                                        <div class="task-hall-completed-pill">${MBBH_I18N.pick('সম্পন্ন', 'Completed')}</div>
+                                    </div>
+                                ` : `
+                                    <div class="task-hall-play-overlay">
+                                        <div class="task-hall-play-circle">▶</div>
+                                    </div>
+                                `}
+                            </div>
+                            <div class="task-hall-price-bar">৳ +${rewardStr}</div>
+                        </div>
+                    `;
+                }).join('');
+
+            const isTrialExpired = Number(user.vipTier || 0) === 0 && Number(user.vipExpireDays || 0) <= 0;
+            const countdownStr = getDhakaMidnightCountdown();
+
+            container.innerHTML = `
+                <div class="task-hall-shell">
+                    <div class="task-hall-topbar">
+                        <button type="button" class="task-topbar-btn" onclick="${showMyTasksOnly ? 'toggleMyTasksView()' : "switchDashTab('overview')"}" aria-label="Back">‹</button>
+                        <div class="task-topbar-title">${showMyTasksOnly ? MBBH_I18N.pick('আমার টাস্ক', 'My Tasks') : MBBH_I18N.pick('টাস্ক হল', 'Task Hall')}</div>
+                        <button type="button" class="task-topbar-btn" onclick="toggleMyTasksView()">${showMyTasksOnly ? MBBH_I18N.pick('সব টাস্ক', 'All Tasks') : MBBH_I18N.pick('আমার টাস্ক', 'My Tasks')}</button>
+                    </div>
+                    <div class="task-stats-strip">
+                        <div class="task-stat-cell">
+                            <div class="task-stat-num">${Number(user.completedTasksToday || 0)}</div>
+                            <div class="task-stat-lbl">${MBBH_I18N.pick('আজকের সম্পন্ন করা টাস্ক', 'Tasks Completed Today')}</div>
+                        </div>
+                        <div class="task-stat-cell">
+                            <div class="task-stat-num">${remainingTasks}</div>
+                            <div class="task-stat-lbl">${MBBH_I18N.pick('আজকের অবশিষ্ট টাস্ক সংখ্যা', 'Tasks Remaining Today')}</div>
+                        </div>
+                    </div>
+                    <div class="task-subinfo-bar">
+                        <span>${Number(user.vipTier || 0) === 0 ? MBBH_I18N.pick(`ফ্রি ইন্টার্নশিপ (${user.vipExpireDays} দিন বাকি)`, `Internship (${user.vipExpireDays}d left)`) : `${escapeHtml(plan.codeName || 'VIP')} • ৳${Number(plan.rewardPerTask).toFixed(0)}/${MBBH_I18N.pick('টাস্ক', 'task')}`}</span>
+                        <span style="font-weight:700; color:#0E78FF;">${MBBH_I18N.pick(`রাত ১২:০০ টায় রিসেট: ${countdownStr}`, `12:00 AM Reset: ${countdownStr}`)}</span>
+                    </div>
+                    ${isTrialExpired ? `
+                        <div style="margin:12px 12px 0; padding:12px; border-radius:12px; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; font-size:12.5px; font-weight:700;">
+                            ${MBBH_I18N.pick('⚠️ ২ দিনের ফ্রি ইন্টার্নশিপ মেয়াদ শেষ! কাজ চালু রাখতে ভিআইপি প্ল্যানে আপগ্রেড করুন।', '⚠️ 2-Day Free Trial expired! Upgrade to VIP to continue.')}
+                            <button type="button" class="btn btn-gold btn-sm" style="margin-top:8px; width:100%;" onclick="switchDashTab('vip')">${MBBH_I18N.pick('ভিআইপি আপগ্রেড করুন', 'Upgrade VIP')}</button>
+                        </div>
+                    ` : ''}
+                    <div class="task-cards-stack">${cardsHtml}</div>
+                </div>
+            `;
+        }
+
+        function getVipVisualTheme(tier) {
+            const themes = {
+                0: { bg: 'linear-gradient(135deg, #5C75A6, #475E88, #34476D)', wing: '#CBD5E1', hex: '#3E527D', ring: '#93A8D8', text: '#FFFFFF' },
+                1: { bg: 'linear-gradient(135deg, #18BE88, #0FA270, #0A855C)', wing: '#E2E8F0', hex: '#E17882', ring: '#F3B3B8', text: '#FFFFFF' },
+                2: { bg: 'linear-gradient(135deg, #2896FC, #1376EA, #0B5DCE)', wing: '#FEF3C7', hex: '#F59E0B', ring: '#FCD34D', text: '#FFFFFF' },
+                3: { bg: 'linear-gradient(135deg, #9E5DF7, #813CE8, #6526CC)', wing: '#F1F5F9', hex: '#94A3B8', ring: '#E2E8F0', text: '#1E293B' },
+                4: { bg: 'linear-gradient(135deg, #FA5D4B, #E54132, #C82A1E)', wing: '#FEF08A', hex: '#EA580C', ring: '#FDE047', text: '#FFFFFF' },
+                5: { bg: 'linear-gradient(135deg, #EC4899, #DB2777, #BE185D)', wing: '#FCE7F3', hex: '#F59E0B', ring: '#FDE68A', text: '#FFFFFF' },
+                6: { bg: 'linear-gradient(135deg, #F59E0B, #D97706, #B45309)', wing: '#FEF9C3', hex: '#B45309', ring: '#FEF08A', text: '#FFFFFF' },
+                7: { bg: 'linear-gradient(135deg, #06B6D4, #0284C7, #0369A1)', wing: '#CFFAFE', hex: '#0284C7', ring: '#E0F2FE', text: '#FFFFFF' },
+                8: { bg: 'linear-gradient(135deg, #F43F5E, #E11D48, #9F1239)', wing: '#FFE4E6', hex: '#E11D48', ring: '#FDE047', text: '#FFFFFF' },
+                9: { bg: 'linear-gradient(135deg, #4F46E5, #3730A3, #1E1B4B)', wing: '#FEF08A', hex: '#D97706', ring: '#FACC15', text: '#FFFFFF' },
+                10: { bg: 'linear-gradient(135deg, #0D9488, #0F766E, #134E4A)', wing: '#CCFBF1', hex: '#0F766E', ring: '#5EEAD4', text: '#FFFFFF' },
+                11: { bg: 'linear-gradient(135deg, #EA580C, #C2410C, #7C2D12)', wing: '#FFEDD5', hex: '#C2410C', ring: '#FDBA74', text: '#FFFFFF' },
+                12: { bg: 'linear-gradient(135deg, #A855F7, #7E22CE, #581C87)', wing: '#F3E8FF', hex: '#7E22CE', ring: '#D8B4FE', text: '#FFFFFF' },
+                13: { bg: 'linear-gradient(135deg, #1D4ED8, #1E40AF, #172554)', wing: '#DBEAFE', hex: '#1E40AF', ring: '#93C5FD', text: '#FFFFFF' },
+                14: { bg: 'linear-gradient(135deg, #DC2626, #991B1B, #450A0A)', wing: '#FEE2E2', hex: '#991B1B', ring: '#FCA5A5', text: '#FFFFFF' },
+                15: { bg: 'linear-gradient(135deg, #16A34A, #15803D, #14532D)', wing: '#DCFCE7', hex: '#15803D', ring: '#86EFAC', text: '#FFFFFF' },
+                16: { bg: 'linear-gradient(135deg, #334155, #1E293B, #0F172A)', wing: '#FEF08A', hex: '#D97706', ring: '#FACC15', text: '#FFFFFF' },
+                17: { bg: 'linear-gradient(135deg, #1F2937, #111827, #030712)', wing: '#FEF08A', hex: '#CA8A04', ring: '#FDE047', text: '#FFFFFF' }
+            };
+            return themes[tier] || themes[17];
+        }
+
+        function buildVipCrestSvg(code, theme) {
+            return `
+                <svg width="86" height="48" viewBox="0 0 86 48" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                    <path d="M31 13 L4 7 L11 20 L6 23 L14 31 L11 35 L31 35 Z" fill="${theme.wing}" opacity="0.92"/>
+                    <path d="M55 13 L82 7 L75 20 L80 23 L72 31 L75 35 L55 35 Z" fill="${theme.wing}" opacity="0.92"/>
+                    <polygon points="43,2 62,13 62,35 43,46 24,35 24,13" fill="${theme.ring}" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <polygon points="43,8 57,16 57,32 43,40 29,32 29,16" fill="${theme.hex}"/>
+                    <text x="43" y="28" text-anchor="middle" fill="${theme.text}" font-size="11.5" font-weight="900" font-family="Hind Siliguri, sans-serif">${escapeHtml(code)}</text>
+                </svg>
+            `;
+        }
+
+        function renderVipPlans() {
+            if (!dashState) return;
+            const user = dashState.user;
+            const plans = dashState.vipPlans || [];
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromLotteryLimit = urlParams.get('from') === 'lottery_limit';
+            const isInternshipAtLimit = Number(user.vipTier || 0) === 0 && Number(user.balance || 0) >= 245;
+
+            const ovNotice = document.getElementById('ov-vip-lottery-limit-notice');
+            if (ovNotice) {
+                if (isInternshipAtLimit) {
+                    ovNotice.style.display = 'block';
+                    ovNotice.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div>
+                                <div style="font-size:14px; font-weight:900; color:#FDE047;">👑 ${MBBH_I18N.pick('VIP লেভেল আপগ্রেড নোটিশ — লটারি সীমা (৳২৫০)', 'VIP Level Upgrade Notice — Lottery Limit (৳250)')}</div>
+                                <div style="font-size:12.5px; color:rgba(255,255,255,0.92); margin-top:3px;">${MBBH_I18N.pick('ইন্টার্নশিপ অবস্থায় আপনার ব্যালেন্স ৳২৫০ সীমায় পৌঁছেছে। পুনরায় লটারি খেলতে ও ৳৩৫০+ উত্তোলন করতে ট্যাপ করে VIP লেভেল নিন।', 'Your Free Internship balance reached the ৳250 limit. Tap here to upgrade to VIP and unlock lottery & ৳350+ withdrawals.')}</div>
+                            </div>
+                            <span style="background:#FACC15; color:#111827; font-size:12px; font-weight:900; padding:7px 14px; border-radius:999px; white-space:nowrap;">${MBBH_I18N.pick('VIP লেভেলে যান ➔', 'Go to VIP ➔')}</span>
+                        </div>
+                    `;
+                } else {
+                    ovNotice.style.display = 'none';
+                }
+            }
+
+            const vipBanner = document.getElementById('vip-lottery-unlock-banner');
+            if (vipBanner) {
+                if (Number(user.vipTier || 0) === 0 && (isInternshipAtLimit || fromLotteryLimit)) {
+                    const needsTopUp = Number(user.balance || 0) < 1200;
+                    vipBanner.style.display = 'block';
+                    vipBanner.innerHTML = `
+                        <div style="font-size:15px; font-weight:900; color:#FDE047; margin-bottom:4px;">👑 ${MBBH_I18N.pick('লটারি খেলা চালু রাখতে VIP লেভেল আপগ্রেড করুন!', 'Upgrade to a VIP Level to Resume Lottery Play!')}</div>
+                        <p style="font-size:12.5px; line-height:1.55; color:rgba(255,255,255,0.95); margin-bottom:${needsTopUp ? '10px' : '0'};">
+                            ${MBBH_I18N.pick(
+                                `ফ্রি ইন্টার্নশিপ (G0) অ্যাকাউন্টে লটারির সর্বোচ্চ সীমা ৳২৫০ (বর্তমান ব্যালেন্স: ${formatTk(user.balance)})। নিচের যেকোনো VIP লেভেল (G1–M3) সক্রিয় করলে সাথে সাথেই লটারি সিস্টেম ও ৳৩৫০+ উত্তোলন আনলক হয়ে যাবে।`,
+                                `Free Internship (G0) accounts cap lottery play at ৳250 (current balance: ${formatTk(user.balance)}). Activate any VIP level (G1–M3) below to unlock unlimited lottery play & ৳350+ withdrawals.`
+                            )}
+                        </p>
+                        ${needsTopUp ? `<button type="button" class="btn btn-gold btn-sm" onclick="switchDashTab('wallet')">💳 ${MBBH_I18N.pick('ব্যালেন্স রিচার্জ করে VIP নিন', 'Recharge Balance for VIP')}</button>` : ''}
+                    `;
+                } else {
+                    vipBanner.style.display = 'none';
+                }
+            }
+
+            document.getElementById('vip-grid').innerHTML = plans.map((p) => {
+                const isCurrent = p.tier === user.vipTier;
+                const theme = getVipVisualTheme(p.tier);
+                const code = p.codeName || (p.tier === 0 ? 'G0' : `VIP${p.tier}`);
+                const title = p.tier === 0
+                    ? MBBH_I18N.pick('অস্থায়ী পদ (ফ্রি ইন্টার্নশিপ G0)', 'Temporary Position (Internship G0)')
+                    : MBBH_I18N.pick(`${code} পজিশন (${p.name})`, `${code} Position (${p.name})`);
+                const priceDisplay = p.tier === 0
+                    ? MBBH_I18N.pick('৳০ (ফ্রি)', '৳ 0')
+                    : `৳ ${Number(p.price).toLocaleString('en-US')}`;
+                const monthlyIncome = p.tier === 0 ? Number(p.dailyIncome) * 2 : Number(p.monthlyIncome || Number(p.dailyIncome) * 30);
+                const yearlyIncome = p.tier === 0 ? Number(p.dailyIncome) * 2 : Number(p.yearlyIncome || Number(p.dailyIncome) * 365);
+                const btnLabel = isCurrent
+                    ? MBBH_I18N.pick(p.tier === 0 ? 'সক্রিয় টাস্ক ✓' : 'সক্রিয় ✓', p.tier === 0 ? 'Start Task' : 'Active ✓')
+                    : (p.tier > user.vipTier
+                        ? MBBH_I18N.pick('যোগ দিন', 'Join Now')
+                        : MBBH_I18N.pick('চুক্তি দেখুন', 'View Plan'));
+
+                return `
+                    <div class="vip-card ${isCurrent ? 'current' : ''}" style="background:${theme.bg};">
+                        <div class="vip-card-top">
+                            <div>
+                                <div class="vip-card-title">${escapeHtml(title)}</div>
+                                ${isCurrent ? `<span class="vip-active-tag">✓ ${MBBH_I18N.pick('বর্তমান সক্রিয় প্ল্যান', 'Current Active Plan')}</span>` : ''}
+                            </div>
+                            ${buildVipCrestSvg(code, theme)}
+                        </div>
+                        <div class="vip-card-bottom">
+                            <div class="vip-bullets">
+                                <div class="vip-bullet-row"><span class="vip-diamond">◆</span><span>${MBBH_I18N.pick(`প্রতি গানে আয়: ৳${Number(p.rewardPerTask).toLocaleString('en-US')}`, `Reward: ৳${Number(p.rewardPerTask).toLocaleString('en-US')} per song`)}</span></div>
+                                <div class="vip-bullet-row"><span class="vip-diamond">◆</span><span>${MBBH_I18N.pick(`দৈনিক ${p.dailyTasks}টি গান • ৳${Number(p.dailyIncome).toLocaleString('en-US')}/দিন`, `${p.dailyTasks} daily songs • ৳${Number(p.dailyIncome).toLocaleString('en-US')}/day`)}</span></div>
+                                <div class="vip-bullet-row"><span class="vip-diamond">◆</span><span>${MBBH_I18N.pick('ডিপোজিট:', 'Deposit:')} ${escapeHtml(priceDisplay)}</span></div>
+                                ${p.tier === 0
+                                    ? `<div class="vip-bullet-row"><span class="vip-diamond">◆</span><span>${MBBH_I18N.pick(`২ দিন মেয়াদ • মোট আয়: ৳${monthlyIncome.toLocaleString('en-US')}`, `2-Day Free Trial • Total: ৳${monthlyIncome.toLocaleString('en-US')}`)}</span></div>`
+                                    : `<div class="vip-bullet-row"><span class="vip-diamond">◆</span><span>${MBBH_I18N.pick(`মাসিক আয়: ৳${monthlyIncome.toLocaleString('en-US')} • বাৎসরিক: ৳${yearlyIncome.toLocaleString('en-US')}`, `Monthly: ৳${monthlyIncome.toLocaleString('en-US')} • Yearly: ৳${yearlyIncome.toLocaleString('en-US')}`)}</span></div>`
+                                }
+                            </div>
+                            <button type="button" class="vip-pill-btn" ${isCurrent ? 'disabled' : ''} ${p.tier > 0 && !isCurrent ? `onclick="handleUpgradeVip(${p.tier})"` : ''}>
+                                ${btnLabel}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTransactions() {
+            if (!dashState) return;
+            const list = dashState.transactions || [];
+            const tbody = document.getElementById('tx-tbody');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">${MBBH_I18N.pick('কোনো লেনদেনের রেকর্ড নেই।', 'No transaction records yet.')}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map((t) => {
+                const badgeClass = t.status === 'SUCCESS' ? 'badge-success' : (t.status === 'PENDING' ? 'badge-pending' : 'badge-danger');
+                const dateStr = t.createdAt ? new Date(t.createdAt).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : '—';
+                return `
+                    <tr>
+                        <td>${escapeHtml(dateStr)}</td>
+                        <td>${escapeHtml(t.type)}</td>
+                        <td>${escapeHtml(t.method)}</td>
+                        <td style="font-weight:700; color:var(--gold);">${formatTk(t.amount)}</td>
+                        <td class="mono" style="font-size:11.5px;">${escapeHtml(t.trxId)}</td>
+                        <td><span class="badge ${badgeClass}">${escapeHtml(t.status)}</span></td>
+                        <td style="color:var(--text-secondary);">${escapeHtml(t.note || '—')}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderTeam() {
+            if (!dashState) return;
+            const u = dashState.user;
+            const counts = dashState.teamCounts || { tier1: 0, tier2: 0, tier3: 0 };
+            document.getElementById('team-ref-code').textContent = u.referralCode || '—';
+            const refBase = (dashState.platformConfig && dashState.platformConfig.referralBaseUrl) || 'https://creatorriaz56-wq.github.io/MBBH-2/auth.html?tab=register&ref=';
+            document.getElementById('team-ref-link').textContent = `${refBase}${encodeURIComponent(u.referralCode || '')}`;
+            document.getElementById('team-t1').textContent = counts.tier1 || 0;
+            document.getElementById('team-t2').textContent = counts.tier2 || 0;
+            document.getElementById('team-t3').textContent = counts.tier3 || 0;
+
+            const members = dashState.teamMembers || [];
+            const tbody = document.getElementById('team-tbody');
+            if (members.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">${MBBH_I18N.pick('এখনো কোনো রেফারেল সদস্য যোগ দেননি।', 'No referred team members yet.')}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = members.map((m) => `
+                <tr>
+                    <td class="mono">${escapeHtml(m.phoneMasked)}</td>
+                    <td>Tier ${Number(m.tier)}</td>
+                    <td>${escapeHtml(m.vipPlan)}</td>
+                    <td>${formatTk(m.depositAmount)}</td>
+                    <td style="color:var(--green); font-weight:700;">${formatTk(m.commissionEarned)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            if (!dashState || !dashState.user) return;
+            const u = dashState.user;
+            const plan = (dashState.vipPlans || []).find((p) => p.tier === u.vipTier) || { name: `VIP ${u.vipTier}`, codeName: '', dailyTasks: 4 };
+
+            document.getElementById('header-user-id').textContent = `ID: ${u.id}`;
+            document.getElementById('ov-phone').textContent = `${u.phone} (${u.operator || 'BD'})`;
+            document.getElementById('ov-meta').textContent = `UID: ${u.id} • Ref: ${u.referralCode} • Joined: ${u.registrationDate}`;
+            document.getElementById('ov-vip-badge').textContent = `${plan.name} (${plan.codeName}) • ${u.vipExpireDays}d`;
+            document.getElementById('ov-origin').textContent = `Origin: ${u.accountOrigin}`;
+
+            document.getElementById('stat-balance').textContent = formatTk(u.balance);
+            document.getElementById('stat-personal-wallet').textContent = `Personal: ${formatTk(u.personalWalletBalance)}`;
+            const heroBal = document.getElementById('ov-hero-balance');
+            const heroPers = document.getElementById('ov-hero-personal');
+            if (heroBal) heroBal.textContent = formatTk(u.balance);
+            if (heroPers) heroPers.textContent = formatTk(u.personalWalletBalance);
+            document.getElementById('stat-today').textContent = formatTk(u.todayEarnings);
+            document.getElementById('stat-yesterday').textContent = `Yesterday: ${formatTk(u.yesterdayEarnings)}`;
+            document.getElementById('stat-tasks').textContent = `${u.completedTasksToday} / ${plan.dailyTasks}`;
+            document.getElementById('stat-expire').textContent = MBBH_I18N.pick(`মেয়াদ বাকি: ${u.vipExpireDays} দিন`, `Expires in: ${u.vipExpireDays} days`);
+            document.getElementById('stat-monthly').textContent = formatTk(u.monthlyEarnings);
+            document.getElementById('stat-ref-income').textContent = `Ref Income: ${formatTk(u.referralIncome)}`;
+
+            if (u.boundWalletNumber) {
+                const statusTxt = `${u.boundWalletType}: ${u.boundWalletNumber} (${u.boundAccountName || u.phone}) • PIN: ${u.hasPaymentPin ? 'Active' : 'Missing'}`;
+                document.getElementById('ov-wallet-status').textContent = statusTxt;
+                document.getElementById('wd-wallet-note').textContent = `${MBBH_I18N.pick('নির্ধারিত ওয়ালেট:', 'Bound Wallet:')} ${u.boundWalletType} — ${u.boundWalletNumber}`;
+                document.getElementById('bind-type').value = u.boundWalletType || 'bKash';
+                document.getElementById('bind-number').value = u.boundWalletNumber || '';
+                document.getElementById('bind-name').value = u.boundAccountName || '';
+            } else {
+                const msg = MBBH_I18N.pick('কোনো উত্তোলন ওয়ালেট সংযুক্ত করা হয়নি। উত্তোলন করতে আগে ওয়ালেট সংযুক্ত করুন।', 'No withdrawal wallet bound yet. Bind bKash/Nagad + PIN before withdrawing.');
+                document.getElementById('ov-wallet-status').textContent = msg;
+                document.getElementById('wd-wallet-note').textContent = msg;
+            }
+            document.getElementById('ov-totals').textContent = `Total Recharged: ${formatTk(u.totalRecharged)} • Total Withdrawn: ${formatTk(u.totalWithdrawn)}`;
+
+            const balEl = document.getElementById('rch-cur-balance');
+            if (balEl) {
+                balEl.textContent = MBBH_I18N.pick(
+                    `বর্তমান ব্যালেন্স: ${formatTk(u.balance)}`,
+                    `Balance: ${formatTk(u.balance)}`
+                );
+            }
+
+            renderRechargeSelector();
+            renderHolidayBanners();
+            renderTracks();
+            renderVipPlans();
+            renderTransactions();
+            renderTeam();
+        }
+
+        async function loadDashboard(showSuccessNote = false) {
+            try {
+                const res = await MBBH_API.getDashboard();
+                if (res.status === 401) {
+                    window.location.href = 'auth.html?tab=login';
+                    return;
+                }
+                if (res.ok && res.data.success) {
+                    dashState = res.data;
+                    document.getElementById('loading-screen').style.display = 'none';
+                    document.getElementById('dash-content').style.display = 'block';
+                    renderDashboard();
+                    if (showSuccessNote) {
+                        showDashAlert(MBBH_I18N.pick('তথ্য সফলভাবে রিফ্রেশ হয়েছে।', 'Account data refreshed.'), 'success');
+                    }
+                } else {
+                    showDashAlert(pickApiMsg(res.data, 'তথ্য লোড করা যায়নি।', 'Failed to load dashboard.'), 'error');
+                }
+            } catch {
+                showDashAlert(MBBH_I18N.pick('সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে।', 'Could not connect to backend server.'), 'error');
+            }
+        }
+
+        async function handleUpgradeVip(tier) {
+            hideDashAlert();
+            const res = await MBBH_API.upgradeVip(tier);
+            if (res.ok && res.data.success) {
+                showDashAlert(pickApiMsg(res.data, 'ভিআইপি আপগ্রেড সফল হয়েছে!', 'VIP upgraded!'), 'success');
+                await loadDashboard(false);
+            } else {
+                showDashAlert(pickApiMsg(res.data, 'ভিআইপি আপগ্রেড ব্যর্থ হয়েছে।', 'VIP upgrade failed.'), 'error');
+            }
+        }
+
+        async function handleBindWallet(e) {
+            e.preventDefault();
+            hideDashAlert();
+            const walletType = document.getElementById('bind-type').value;
+            const walletNumber = document.getElementById('bind-number').value.trim();
+            const accountName = document.getElementById('bind-name').value.trim();
+            const paymentPin = document.getElementById('bind-pin').value.trim();
+
+            const res = await MBBH_API.bindWallet({ walletType, walletNumber, accountName, paymentPin });
+            if (res.ok && res.data.success) {
+                document.getElementById('bind-pin').value = '';
+                showDashAlert(pickApiMsg(res.data, 'ওয়ালেট সংযুক্ত হয়েছে!', 'Wallet bound successfully!'), 'success');
+                await loadDashboard(false);
+            } else {
+                showDashAlert(pickApiMsg(res.data, 'ওয়ালেট সংযুক্ত করা যায়নি।', 'Could not bind wallet.'), 'error');
+            }
+        }
+
+        const RECHARGE_PRESETS = [850, 1200, 3500, 8500, 22000, 55000, 130000, 320000, 750000, 1800000];
+        let selectedRechargeMethod = 'Nagad';
+        let selectedRechargeAmount = 1200;
+
+        function toBnDigits(numStr) {
+            const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+            return String(numStr).replace(/\d/g, (d) => map[d] || d);
+        }
+
+        function formatRechargeAmountChip(val) {
+            const enStr = Number(val || 0).toLocaleString('en-US');
+            return MBBH_I18N.getLang() === 'en' ? `৳${enStr}` : `৳${toBnDigits(enStr)}`;
+        }
+
+        function selectRechargeMethod(method) {
+            selectedRechargeMethod = method === 'bKash' ? 'bKash' : 'Nagad';
+            renderRechargeSelector();
+        }
+
+        function selectRechargePreset(amount) {
+            selectedRechargeAmount = Number(amount);
+            const inp = document.getElementById('rch-amount');
+            if (inp) inp.value = String(selectedRechargeAmount);
+            renderRechargeSelector();
+        }
+
+        function onRechargeAmountInput(rawVal) {
+            const n = Math.floor(Number(rawVal || 0));
+            selectedRechargeAmount = Number.isFinite(n) && n > 0 ? n : 0;
+            renderRechargeSelector();
+        }
+
+        function renderRechargeSelector() {
+            const bkashCard = document.getElementById('rch-card-bkash');
+            const nagadCard = document.getElementById('rch-card-nagad');
+            if (bkashCard && nagadCard) {
+                bkashCard.className = `rch-method-card ${selectedRechargeMethod === 'bKash' ? 'active-bkash' : ''}`;
+                nagadCard.className = `rch-method-card ${selectedRechargeMethod === 'Nagad' ? 'active-nagad' : ''}`;
+            }
+
+            const presetGrid = document.getElementById('rch-preset-grid');
+            if (presetGrid) {
+                presetGrid.innerHTML = RECHARGE_PRESETS.map((amt) => `
+                    <button type="button"
+                        class="rch-preset-btn ${selectedRechargeAmount === amt ? 'selected' : ''}"
+                        onclick="selectRechargePreset(${amt})">${formatRechargeAmountChip(amt)}</button>
+                `).join('');
+            }
+
+            const btn = document.getElementById('btn-recharge');
+            if (btn) {
+                btn.className = `btn btn-block ${selectedRechargeMethod === 'bKash' ? 'btn-rch-bkash' : 'btn-rch-nagad'}`;
+                const amtLabel = formatRechargeAmountChip(selectedRechargeAmount || 850);
+                btn.textContent = MBBH_I18N.pick(`রিচার্জ করুন ${amtLabel}`, `Deposit ${amtLabel}`);
+            }
+        }
+
+        function handleRechargeProceed(e) {
+            e.preventDefault();
+            hideDashAlert();
+            const amount = Math.floor(Number(document.getElementById('rch-amount').value || 0));
+            if (!Number.isFinite(amount) || amount < 850 || amount > 2500000) {
+                showDashAlert(MBBH_I18N.pick('রিচার্জের পরিমাণ ৳৮৫০ থেকে ৳২,৫০০,০০০ এর মধ্যে হতে হবে।', 'Recharge amount must be between ৳850 and ৳2,500,000.'), 'error');
+                return;
+            }
+            const methodParam = encodeURIComponent(selectedRechargeMethod);
+            const amountParam = encodeURIComponent(String(amount));
+            window.location.href = `recharge-pay.html?method=${methodParam}&amount=${amountParam}`;
+        }
+
+        async function handleWithdraw(e) {
+            e.preventDefault();
+            hideDashAlert();
+            const u = dashState?.user || {};
+            const amount = Number(document.getElementById('wd-amount').value);
+            const paymentPin = document.getElementById('wd-pin').value.trim();
+
+            if (!u.boundWalletNumber) {
+                showDashAlert(MBBH_I18N.pick('প্রথমে বিকাশ/নগদ ওয়ালেট এবং পেমেন্ট পিন সেটআপ করুন!', 'Please bind your withdrawal wallet and PIN first.'), 'error');
+                return;
+            }
+            if (!Number.isFinite(amount) || amount < 350 || amount > 2500000) {
+                showDashAlert(MBBH_I18N.pick('সর্বনিম্ন উত্তোলনের পরিমাণ ৳৩৫০।', 'Minimum withdrawal amount is ৳350.'), 'error');
+                return;
+            }
+            if (!/^\d{6}$/.test(paymentPin)) {
+                showDashAlert(MBBH_I18N.pick('৬-সংখ্যার পেমেন্ট পাসওয়ার্ড দিন।', 'Enter your 6-digit payment PIN.'), 'error');
+                return;
+            }
+            if (Number(u.balance || 0) < amount) {
+                showDashAlert(MBBH_I18N.pick(`পর্যাপ্ত ব্যালেন্স নেই! বর্তমান ব্যালেন্স: ৳${Number(u.balance || 0).toFixed(2)}`, `Insufficient balance: ৳${Number(u.balance || 0).toFixed(2)}`), 'error');
+                return;
+            }
+
+            if (isUserOnHoliday()) {
+                showHolidayModal('withdraw');
+                return;
+            }
+
+            const res = await MBBH_API.submitWithdraw({ amount, paymentPin });
+            if (res.ok && res.data.success) {
+                document.getElementById('wd-amount').value = '';
+                document.getElementById('wd-pin').value = '';
+                showDashAlert(pickApiMsg(res.data, 'উত্তোলন অনুরোধ জমা হয়েছে!', 'Withdrawal request submitted!'), 'success');
+                await loadDashboard(false);
+            } else {
+                if (res.data?.code === 'WEEKLY_HOLIDAY_SATURDAY') {
+                    showHolidayModal('withdraw', res.data);
+                }
+                showDashAlert(pickApiMsg(res.data, 'উত্তোলন ব্যর্থ হয়েছে।', 'Withdrawal failed.'), 'error');
+            }
+        }
+
+        async function handleLogout() {
+            stopAudio();
+            try { await MBBH_API.logout(); } catch {}
+            window.location.href = 'auth.html?tab=login';
+        }
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showDashAlert(MBBH_I18N.pick(`কপি করা হয়েছে: ${text}`, `Copied: ${text}`), 'success');
+            } catch {
+                showDashAlert(text, 'info');
+            }
+        }
+
+        function renderOfficialNoticeModal() {
+            const host = document.getElementById('official-notice-body');
+            if (!host) return;
+            const isBn = MBBH_I18N.getLang() !== 'en';
+
+            const recruitment = [
+                { n: 1, lvl: 'G1', rw: '400 BDT + 150 BDT', sufBn: ' বোনাস।', sufEn: ' bonus.' },
+                { n: 2, lvl: 'G2', rw: '867 BDT + লাকি ড্র।', rwEn: '867 BDT + Lucky Draw.' },
+                { n: 3, lvl: 'S1', rw: '1,500 BDT + লাকি ড্র।', rwEn: '1,500 BDT + Lucky Draw.' },
+                { n: 4, lvl: 'S2', rw: '2,600 BDT + লাকি ড্র।', rwEn: '2,600 BDT + Lucky Draw.' },
+                { n: 5, lvl: 'S3', rw: '4,600 BDT + লাকি ড্র।', rwEn: '4,600 BDT + Lucky Draw.' },
+                { n: 6, lvl: 'V1', rw: '7,933 BDT + লাকি ড্র।', rwEn: '7,933 BDT + Lucky Draw.' },
+                { n: 7, lvl: 'V2', rw: '14,067 BDT + লাকি ড্র।', rwEn: '14,067 BDT + Lucky Draw.' },
+                { n: 8, lvl: 'V3', rw: '23,533 BDT + লাকি ড্র।', rwEn: '23,533 BDT + Lucky Draw.' },
+                { n: 9, lvl: 'C1', rw: '38,333 BDT + লাকি ড্র।', rwEn: '38,333 BDT + Lucky Draw.' },
+                { n: 10, lvl: 'C2', rw: '60,000 BDT + লাকি ড্র।', rwEn: '60,000 BDT + Lucky Draw.' },
+                { n: 11, lvl: 'C3', rw: '93,333 BDT + লাকি ড্র।', rwEn: '93,333 BDT + Lucky Draw.' },
+                { n: 12, lvl: 'K1', rw: '1,43,333 BDT + লাকি ড্র।', rwEn: '1,43,333 BDT + Lucky Draw.' },
+                { n: 13, lvl: 'K2', rw: '2,16,667 BDT + লাকি ড্র।', rwEn: '2,16,667 BDT + Lucky Draw.' },
+                { n: 14, lvl: 'K3', rw: '3,16,667 BDT + লাকি ড্র।', rwEn: '3,16,667 BDT + Lucky Draw.' },
+                { n: 15, lvl: 'M1', rw: '4,50,000 BDT + লাকি ড্র।', rwEn: '4,50,000 BDT + Lucky Draw.' },
+                { n: 16, lvl: 'M2', rw: '6,16,667 BDT + লাকি ড্র।', rwEn: '6,16,667 BDT + Lucky Draw.' },
+                { n: 17, lvl: 'M3', rw: '8,33,333 BDT + লাকি ড্র।', rwEn: '8,33,333 BDT + Lucky Draw.' }
+            ];
+
+            const conversion = [
+                { n: 1, lvl: 'G1', rw: '300 BDT' },
+                { n: 2, lvl: 'G2', rw: '650 BDT' },
+                { n: 3, lvl: 'S1', rw: '1,125 BDT' },
+                { n: 4, lvl: 'S2', rw: '1,950 BDT' },
+                { n: 5, lvl: 'S3', rw: '3,450 BDT' },
+                { n: 6, lvl: 'V1', rw: '5,950 BDT' },
+                { n: 7, lvl: 'V2', rw: '10,550 BDT' },
+                { n: 8, lvl: 'V3', rw: '17,650 BDT' },
+                { n: 9, lvl: 'C1', rw: '28,750 BDT' },
+                { n: 10, lvl: 'C2', rw: '45,000 BDT' },
+                { n: 11, lvl: 'C3', rw: '70,000 BDT' },
+                { n: 12, lvl: 'K1', rw: '1,07,500 BDT' },
+                { n: 13, lvl: 'K2', rw: '1,62,500 BDT' },
+                { n: 14, lvl: 'K3', rw: '2,37,500 BDT' },
+                { n: 15, lvl: 'M1', rw: '3,37,500 BDT' },
+                { n: 16, lvl: 'M2', rw: '4,62,500 BDT' },
+                { n: 17, lvl: 'M3', rw: '6,25,000 BDT' }
+            ];
+
+            const terms = isBn ? [
+                ['১. ইভেন্টের সময়সীমা:', ' ০১ জানুয়ারি ২০২৭ (রাত ১২:০০) থেকে ২৮ জানুয়ারি ২০২৭ (রাত ১১:৫৯:৫৯) পর্যন্ত সম্পন্ন যোগদান ও আপগ্রেডসমূহ এই ইভেন্ট বোনাসের আওতাভুক্ত হবে।'],
+                ['২. সক্রিয় যোগদান ও আপগ্রেড:', ' রেফারেল বোনাস এবং ইন্টার্নশিপ রূপান্তর বোনাস পাওয়ার জন্য আমন্ত্রিত বা আপগ্রেডকৃত সদস্যকে নির্ধারিত VIP লেভেলে (G1 থেকে M3) সফলভাবে সক্রিয় হতে হবে।'],
+                ['৩. এককালীন কনভার্সন বোনাস:', ' ইন্টার্নশিপ (G0) থেকে পূর্ণকালীন VIP লেভেলে উন্নীত হওয়ার বোনাস (ডিপোজিটের ৩ ভাগের ১ ভাগ) কেবল প্রথমবার নির্দিষ্ট লেভেলে রূপান্তরের ক্ষেত্রে প্রযোজ্য হবে।'],
+                ['৪. বোনাস ও লাকি ড্র সংগ্রহ:', ' নির্ধারিত ক্যাশ বোনাস সিস্টেম অনুযায়ী অ্যাকাউন্টে জমা হবে বা রিক্রুটমেন্ট/সাপোর্ট নির্দেশিকা অনুযায়ী সংগ্রহ করতে হবে এবং যোগ্য লেভেলের সাথে যুক্ত লাকি ড্র সুযোগ ইভেন্টের নিয়ম অনুযায়ী ব্যবহারযোগ্য হবে।'],
+                ['৫. প্ল্যাটফর্ম ও কার্যদিবসের নিয়ম:', ' দৈনিক কাজ প্রতিদিন রাত ১২:০০টায় (BD / Asia:Dhaka সময়) রিসেট হবে, শনিবার VIP সদস্যদের ছুটির দিন হিসেবে গণ্য হবে এবং ভুয়া বা ডুপ্লিকেট অ্যাকাউন্টের মাধ্যমে করা রেফারেলের ক্ষেত্রে বোনাস বাতিল বলে গণ্য হবে।'],
+                ['৬. চূড়ান্ত সিদ্ধান্ত:', ' ইভেন্ট চলাকালীন যেকোনো কারিগরি বা নীতিগত বিষয়ে MBBH KOBALT Music Group-এর সিদ্ধান্তই চূড়ান্ত বলে বিবেচিত হবে']
+            ] : [
+                ['1. Event Period:', ' Registrations and upgrades completed from January 01, 2027 (00:00) to January 28, 2027 (23:59:59) qualify for this event bonus.'],
+                ['2. Active Joining & Upgrade:', ' To earn the Referral Bonus and Internship Conversion Reward, invited or upgraded members must be successfully activated at the specified VIP level (G1 to M3).'],
+                ['3. One-Time Conversion Bonus:', ' The conversion bonus for upgrading from Internship (G0) to a full-time VIP level (1/3 of deposit) applies only on the first conversion to that specific level.'],
+                ['4. Claiming Bonuses & Lucky Draw:', ' Eligible cash bonuses are credited automatically or collected via recruitment/support instructions, and associated Lucky Draw chances are usable per event rules.'],
+                ['5. Platform & Workday Rules:', ' Daily tasks reset every midnight at 12:00 AM (BD / Asia:Dhaka time), Saturday is observed as the weekly holiday for VIP members, and bonuses from fake or duplicate accounts will be voided.'],
+                ['6. Final Decision:', ' MBBH KOBALT Music Group reserves the final authority on all technical or policy matters during the event.']
+            ];
+
+            const recruitmentHtml = recruitment.map((item) => isBn
+                ? `<div>${item.n}. একজন বন্ধুকে ${escapeHtml(item.lvl)} লেভেলে যোগদান করালে <span class="notice-amt">${escapeHtml(item.rw)}</span>${escapeHtml(item.sufBn || '')}</div>`
+                : `<div>${item.n}. Recruit a friend to join ${escapeHtml(item.lvl)}, receive <span class="notice-amt">${escapeHtml(item.rwEn || item.rw)}</span>${escapeHtml(item.sufEn || '')}</div>`
+            ).join('');
+
+            const conversionHtml = conversion.map((item) => isBn
+                ? `<div>${item.n}. যেসব অস্থায়ী কর্মী ${escapeHtml(item.lvl)} লেভেলে উন্নীত হবেন তারা পাবেন <span class="notice-amt">${escapeHtml(item.rw)}।</span></div>`
+                : `<div>${item.n}. Temporary employees who become ${escapeHtml(item.lvl)} will receive <span class="notice-amt">${escapeHtml(item.rw)}.</span></div>`
+            ).join('');
+
+            host.innerHTML = `
+                <div class="notice-red-topics">
+                    <div>${isBn ? 'ইভেন্টের বিষয়:' : 'Event Topics:'}</div>
+                    <div>${isBn ? '১. রেফারেল বোনাস &nbsp; ২. ইন্টার্নশিপ কার্যক্রম<br>৩. VIP লেভেল আপগ্রেড বোনাস' : '1. Referral Bonus &nbsp; 2. Internship Activities<br>3. VIP Level Upgrade Bonus'}</div>
+                </div>
+
+                <div style="margin-bottom:10px; text-align:left;">
+                    <div style="font-size:14px; font-weight:800; color:#0A3A9C; text-shadow:0 1px 2px rgba(255,255,255,0.7);">${isBn ? 'ইভেন্টের সময়সীমা:' : 'Event period:'}</div>
+                    <div style="font-size:14px; font-weight:900; color:#FFFFFF; line-height:1.4; text-shadow:0 1px 3px rgba(7,29,73,0.55);">
+                        ${isBn ? '01 জানুয়ারি 2027, রাত 12:00 থেকে 28 জানুয়ারি 2027, রাত 11:59:59 পর্যন্ত।' : 'January 01, 2027, 00:00 to January 28, 2027, 23:59:59.'}
+                    </div>
+                </div>
+
+                <div class="notice-sec-heading-1">${isBn ? '১. নিয়োগ কার্যক্রম (Recruitment Activities)' : '1. Recruitment Activities:'}</div>
+                <div class="notice-sec-sub-1">
+                    ${isBn
+                        ? 'A-লেভেলের অধস্তন সদস্যদের পূর্ণকালীন কর্মী হিসেবে নিয়োগ।<br>একজন বন্ধুকে নির্দিষ্ট VIP লেভেলে যোগদান করালে রেফারেল বোনাস ও ভিআইপি আপগ্ৰেড বোনাস পাবেন'
+                        : 'Recruiting A-level subordinates to become full-time employees.<br>Invite a friend to join a specific VIP level to receive referral & VIP upgrade bonuses:'}
+                </div>
+                <div class="notice-big-lines">${recruitmentHtml}</div>
+
+                <div class="notice-sec-heading-2">${isBn ? '২. ইন্টার্নশিপ থেকে পূর্ণকালীন কর্মীতে রূপান্তর বোনাস (Internship Conversion Reward)' : '2. Internship Conversion Reward'}</div>
+                <div class="notice-sec-sub-2">
+                    ${isBn
+                        ? 'একজন অস্থায়ী কর্মী নির্দিষ্ট VIP লেভেলে উন্নীত হলে প্রাপ্ত বোনাস (ডিপোজিটের ৪ ভাগের ১ ভাগ):'
+                        : 'Bonus received when a temporary employee upgrades to a full-time VIP level (1/4 of deposit):'}
+                </div>
+                <div class="notice-big-lines">${conversionHtml}</div>
+
+                <div class="notice-terms-box">
+                    <div style="text-align:center; font-size:15px; font-weight:900; color:#FEF08A; text-shadow:0 1px 3px rgba(7,29,73,0.55); margin-bottom:6px;">
+                        ${isBn ? '৩. শর্ত ও নিয়মাবলী (Terms & Conditions)' : '3. Terms & Conditions'}
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:6px; font-size:12.8px; font-weight:600; color:#FFFFFF; line-height:1.48; text-shadow:0 1px 3px rgba(7,29,73,0.55);">
+                        ${terms.map(([lead, body]) => `<div><span class="notice-amt">${escapeHtml(lead)}</span>${escapeHtml(body)}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openOfficialNoticeModal() {
+            renderOfficialNoticeModal();
+            const modal = document.getElementById('official-notice-modal');
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeOfficialNoticeModal() {
+            const modal = document.getElementById('official-notice-modal');
+            if (modal) modal.classList.remove('open');
+            try { sessionStorage.setItem('mbbh_notice_seen', '1'); } catch {}
+        }
+
+        window.addEventListener('mbbh-lang-change', () => {
+            renderOfficialNoticeModal();
+            if (dashState) renderDashboard();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlTab = new URLSearchParams(window.location.search).get('tab');
+            if (urlTab && ['overview', 'tasks', 'vip', 'wallet', 'team'].includes(urlTab)) {
+                switchDashTab(urlTab);
+            }
+            if (window.MBBH_BANNER_CAROUSEL) {
+                window.MBBH_BANNER_CAROUSEL.mount('dash-banner-carousel');
+            }
+            loadDashboard(false).then(() => {
+                try {
+                    if (urlTab === 'vip') {
+                        const vipPanel = document.getElementById('panel-vip');
+                        if (vipPanel) vipPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else if (dashState && !sessionStorage.getItem('mbbh_notice_seen')) {
+                        openOfficialNoticeModal();
+                    }
+                } catch {}
+            });
+        });
+    </script>
+</body>
+</html>

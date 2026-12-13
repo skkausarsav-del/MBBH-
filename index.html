@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MBBH লটারি প্ল্যাটফর্ম — WinGo, K3 & 5D Lottery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container" class="app-container">
+        <!-- STANDARDIZED HEADER (DK WIN GOLDEN REFERENCE STYLE) -->
+        <header class="app-header">
+            <div class="header-top">
+                <button id="btn-back-home" class="btn-icon header-back-btn" data-title-bn="হোম / পিছনে" data-title-en="Home / Back" title="হোম / পিছনে" onclick="lotteryApp.handleBack()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="brand-center-logo">
+                    <span class="mbbh-gold-text">MBBH</span>
+                    <span class="mbbh-win-badge">WIN</span>
+                </div>
+                <div class="header-right-actions">
+                    <button id="lang-toggle-btn" type="button" class="btn-lang-compact" onclick="lotteryApp.toggleLanguage()" data-title-bn="ভাষা পরিবর্তন" data-title-en="Switch Language" title="ভাষা পরিবর্তন">🇬🇧 EN</button>
+                    <button id="btn-sound-toggle" class="btn-icon" data-title-bn="সাউন্ড অন/অফ" data-title-en="Toggle Sound" title="সাউন্ড অন/অফ" onclick="lotteryApp.toggleAudio()">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                    <button id="btn-rules" class="btn-icon" data-title-bn="নিয়মাবলী" data-title-en="Rules" title="নিয়মাবলী" onclick="lotteryApp.showRulesModal()">
+                        <span>❓</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW 1: HOME / LOTTERY GAME SELECTION (EXACT SCREENSHOT MATCH) -->
+        <main id="view-home" class="view-content active">
+            <!-- VIP LEVEL UPGRADE NOTICE BANNER (CLICKABLE -> OPENS VIP SCREEN) -->
+            <div id="vip-upgrade-notice-home" class="vip-notice-card hidden" role="button" tabindex="0" onclick="lotteryApp.goToVipUpgrade()">
+                <div class="vip-notice-head">
+                    <span class="vip-notice-icon">👑</span>
+                    <div class="vip-notice-title-wrap">
+                        <div class="vip-notice-title" data-bn="VIP লেভেল আপগ্রেড নোটিশ" data-en="VIP Level Upgrade Notice">VIP লেভেল আপগ্রেড নোটিশ</div>
+                        <div class="vip-notice-sub" data-bn="ফ্রি ইন্টার্নশিপ লটারি সীমা (৳২৫০) পূর্ণ হয়েছে" data-en="Free Internship Lottery Limit (৳250) Reached">ফ্রি ইন্টার্নশিপ লটারি সীমা (৳২৫০) পূর্ণ হয়েছে</div>
+                    </div>
+                </div>
+                <p class="vip-notice-desc" data-bn="ইন্টার্নশিপ অবস্থায় ব্যালেন্স ৳২৫০ বা তার কাছাকাছি হলে আর লটারি খেলা যাবে না। খেলা চালিয়ে যেতে ও ৳৩৫০+ উত্তোলন করতে এই নোটিশে ট্যাপ করে সরাসরি VIP লেভেলে আপগ্রেড করুন।" data-en="When an Internship account balance reaches or nears ৳250, lottery play locks. Tap this notice to go directly to VIP Level plans and keep playing & withdrawing.">
+                    ইন্টার্নশিপ অবস্থায় ব্যালেন্স ৳২৫০ বা তার কাছাকাছি হলে আর লটারি খেলা যাবে না। খেলা চালিয়ে যেতে ও ৳৩৫০+ উত্তোলন করতে এই নোটিশে ট্যাপ করে সরাসরি VIP লেভেলে আপগ্রেড করুন।
+                </p>
+                <div class="vip-notice-cta" data-bn="👑 ট্যাপ করে সরাসরি VIP লেভেলে যান ➔" data-en="👑 Tap to Go Directly to VIP Levels ➔">👑 ট্যাপ করে সরাসরি VIP লেভেলে যান ➔</div>
+            </div>
+
+            <!-- TOP BADGE: 🎱 লটারি ALL 6 -->
+            <div class="lottery-top-pill-wrap">
+                <div class="lottery-top-pill">
+                    <span class="pill-ball-icon">
+                        <svg width="24" height="24" viewBox="0 0 32 32">
+                            <defs>
+                                <radialGradient id="ball8Grad" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#9C27B0"/>
+                                    <stop offset="60%" stop-color="#673AB7"/>
+                                    <stop offset="100%" stop-color="#311B92"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#ball8Grad)"/>
+                            <circle cx="16" cy="16" r="6" fill="#FFFFFF"/>
+                            <text x="16" y="20" font-size="11" font-weight="900" fill="#311B92" text-anchor="middle" font-family="'Rajdhani', sans-serif">8</text>
+                            <ellipse cx="12" cy="10" rx="4" ry="2" fill="#FFFFFF" opacity="0.45" transform="rotate(-30 12 10)"/>
+                        </svg>
+                    </span>
+                    <span class="pill-title-text" data-bn="লটারি" data-en="Lottery">লটারি</span>
+                    <span class="pill-badge-all">ALL 6</span>
+                </div>
+            </div>
+
+            <!-- EXACTLY 3 GAME CARDS: WINGO, K3 LOTTERY, 5D LOTTERY -->
+            <div class="games-grid-3">
+                <!-- 1: WINGO -->
+                <div class="game-card-3d" onclick="lotteryApp.switchGame('wingo')">
+                    <div class="game-3d-visual visual-wingo">
+                        <svg width="86" height="74" viewBox="0 0 100 85">
+                            <defs>
+                                <radialGradient id="ballRed" cx="32%" cy="30%" r="68%">
+                                    <stop offset="0%" stop-color="#FF7675"/>
+                                    <stop offset="45%" stop-color="#D63031"/>
+                                    <stop offset="100%" stop-color="#7B0D0D"/>
+                                </radialGradient>
+                                <radialGradient id="ballViolet" cx="32%" cy="30%" r="68%">
+                                    <stop offset="0%" stop-color="#D980FA"/>
+                                    <stop offset="45%" stop-color="#9980FA"/>
+                                    <stop offset="100%" stop-color="#3D1886"/>
+                                </radialGradient>
+                                <radialGradient id="ballCyan" cx="32%" cy="30%" r="68%">
+                                    <stop offset="0%" stop-color="#55E6C1"/>
+                                    <stop offset="45%" stop-color="#1B9CFC"/>
+                                    <stop offset="100%" stop-color="#0B4870"/>
+                                </radialGradient>
+                                <filter id="ballShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-opacity="0.38"/>
+                                </filter>
+                            </defs>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="26" cy="54" r="18" fill="url(#ballCyan)"/>
+                                <circle cx="26" cy="54" r="8" fill="#FFFFFF"/>
+                                <text x="26" y="58" font-size="12" font-weight="900" fill="#0B4870" text-anchor="middle" font-family="'Rajdhani', sans-serif">4</text>
+                                <ellipse cx="22" cy="46" rx="5" ry="2.5" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 22 46)"/>
+                            </g>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="68" cy="56" r="19" fill="url(#ballViolet)"/>
+                                <circle cx="68" cy="56" r="8.5" fill="#FFFFFF"/>
+                                <text x="68" y="60.5" font-size="13" font-weight="900" fill="#3D1886" text-anchor="middle" font-family="'Rajdhani', sans-serif">0</text>
+                                <ellipse cx="62" cy="48" rx="6" ry="2.8" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 62 48)"/>
+                            </g>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="54" cy="28" r="23" fill="url(#ballRed)"/>
+                                <circle cx="54" cy="28" r="10.5" fill="#FFFFFF"/>
+                                <text x="54" y="33.5" font-size="15" font-weight="900" fill="#7B0D0D" text-anchor="middle" font-family="'Rajdhani', sans-serif">9</text>
+                                <ellipse cx="46" cy="18" rx="7.5" ry="3.5" fill="#FFFFFF" opacity="0.65" transform="rotate(-30 46 18)"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="game-3d-title">WINGO</div>
+                </div>
+
+                <!-- 2: K3 LOTTERY -->
+                <div class="game-card-3d" onclick="lotteryApp.switchGame('k3')">
+                    <div class="game-3d-visual visual-k3">
+                        <svg width="86" height="74" viewBox="0 0 100 85">
+                            <defs>
+                                <linearGradient id="diceBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="60%" stop-color="#F1F5F9"/>
+                                    <stop offset="100%" stop-color="#CBD5E1"/>
+                                </linearGradient>
+                                <radialGradient id="goldCoinGrad" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#FFF3B0"/>
+                                    <stop offset="50%" stop-color="#FFC107"/>
+                                    <stop offset="100%" stop-color="#FF8F00"/>
+                                </radialGradient>
+                                <filter id="diceShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-opacity="0.35"/>
+                                </filter>
+                            </defs>
+                            <circle cx="16" cy="26" r="5" fill="url(#goldCoinGrad)"/>
+                            <circle cx="48" cy="11" r="4.5" fill="url(#goldCoinGrad)"/>
+                            <circle cx="86" cy="24" r="5.5" fill="url(#goldCoinGrad)"/>
+                            <circle cx="34" cy="64" r="4" fill="url(#goldCoinGrad)"/>
+
+                            <g filter="url(#diceShadow)" transform="rotate(-15 32 30)">
+                                <rect x="20" y="18" width="22" height="22" rx="4.5" fill="url(#diceBodyGrad)"/>
+                                <circle cx="26" cy="24" r="2.2" fill="#E53935"/>
+                                <circle cx="36" cy="34" r="2.2" fill="#E53935"/>
+                            </g>
+                            <g filter="url(#diceShadow)" transform="rotate(18 72 32)">
+                                <rect x="62" y="20" width="22" height="22" rx="4.5" fill="url(#diceBodyGrad)"/>
+                                <circle cx="68" cy="25" r="2" fill="#1E293B"/>
+                                <circle cx="78" cy="25" r="2" fill="#1E293B"/>
+                                <circle cx="73" cy="31" r="2.2" fill="#E53935"/>
+                                <circle cx="68" cy="37" r="2" fill="#1E293B"/>
+                                <circle cx="78" cy="37" r="2" fill="#1E293B"/>
+                            </g>
+                            <g filter="url(#diceShadow)">
+                                <rect x="40" y="38" width="30" height="30" rx="6.5" fill="url(#diceBodyGrad)"/>
+                                <circle cx="55" cy="53" r="5.5" fill="#E53935"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="game-3d-title">K3 LOTTERY</div>
+                </div>
+
+                <!-- 3: 5D LOTTERY -->
+                <div class="game-card-3d" onclick="lotteryApp.switchGame('5d')">
+                    <div class="game-3d-visual visual-5d">
+                        <svg width="86" height="74" viewBox="0 0 100 85">
+                            <defs>
+                                <radialGradient id="sphere5" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#DDA0DD"/>
+                                    <stop offset="50%" stop-color="#9C27B0"/>
+                                    <stop offset="100%" stop-color="#4A148C"/>
+                                </radialGradient>
+                                <radialGradient id="sphere5D" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#80DEEA"/>
+                                    <stop offset="40%" stop-color="#00BCD4"/>
+                                    <stop offset="100%" stop-color="#006064"/>
+                                </radialGradient>
+                                <radialGradient id="sphereD" cx="30%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#FF8A80"/>
+                                    <stop offset="50%" stop-color="#FF5252"/>
+                                    <stop offset="100%" stop-color="#B71C1C"/>
+                                </radialGradient>
+                            </defs>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="28" cy="24" r="13" fill="url(#sphere5)"/>
+                                <text x="28" y="28" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="'Rajdhani', sans-serif">5</text>
+                                <ellipse cx="24" cy="18" rx="3.5" ry="1.8" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 24 18)"/>
+                            </g>
+                            <ellipse cx="58" cy="48" rx="36" ry="13" fill="none" stroke="#E0F7FA" stroke-width="3" opacity="0.75" transform="rotate(-20 58 48)"/>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="58" cy="48" r="24" fill="url(#sphere5D)"/>
+                                <text x="58" y="54" font-size="16" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="'Rajdhani', sans-serif" letter-spacing="0.5">5D</text>
+                                <ellipse cx="50" cy="38" rx="7.5" ry="3.5" fill="#FFFFFF" opacity="0.65" transform="rotate(-30 50 38)"/>
+                            </g>
+                            <path d="M 28 55 A 36 13 0 0 0 90 41" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.95" transform="rotate(-20 58 48)"/>
+                            <g filter="url(#ballShadow)">
+                                <circle cx="22" cy="58" r="14" fill="url(#sphereD)"/>
+                                <text x="22" y="63" font-size="12" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="'Rajdhani', sans-serif">D</text>
+                                <ellipse cx="18" cy="52" rx="4" ry="2" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 18 52)"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="game-3d-title">5D LOTTERY</div>
+                </div>
+            </div>
+
+            <!-- SECTION: বিজয়ী তথ্য (WINNERS HISTORY) -->
+            <section class="winners-history-section">
+                <div class="winners-history-header">
+                    <span class="gold-pot-icon">
+                        <svg width="26" height="26" viewBox="0 0 32 32">
+                            <defs>
+                                <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FFE082"/>
+                                    <stop offset="45%" stop-color="#FFB300"/>
+                                    <stop offset="100%" stop-color="#E65100"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 10 7 L 22 7 L 20 11 L 12 11 Z" fill="#FFA000"/>
+                            <ellipse cx="16" cy="6" rx="6" ry="2" fill="#FFE082"/>
+                            <path d="M 8 11 Q 4 18 8 25 Q 16 29 24 25 Q 28 18 24 11 Z" fill="url(#potGrad)"/>
+                            <ellipse cx="16" cy="16" rx="3.5" ry="4.5" fill="#FFE57F" opacity="0.6"/>
+                        </svg>
+                    </span>
+                    <h2 class="winners-heading-title" data-bn="বিজয়ী তথ্য" data-en="Winning Information">বিজয়ী তথ্য</h2>
+                </div>
+
+                <!-- YELLOW WINNER CARDS CONTAINER (Batch updates every 3s) -->
+                <div id="winners-yellow-container" class="winners-yellow-container">
+                    <!-- Populated dynamically with 5 yellow cards via JS -->
+                </div>
+
+                <!-- DESKTOP SHORTCUT BUTTON -->
+                <div class="add-to-desktop-wrap">
+                    <button class="btn-add-desktop" onclick="lotteryApp.handleBack()">
+                        <span class="desktop-icon">🏠</span>
+                        <span data-bn="হোম স্ক্রিনে ফিরে যান" data-en="Back to Home">হোম স্ক্রিনে ফিরে যান</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- VIEW 2: GAME ARENA (EXACT VIDEO MATCH) -->
+        <main id="view-game" class="view-content">
+            <!-- PRISTINE WHITE WALLET CARD CONTAINER (Video 00:03 - 00:15) -->
+            <div class="wallet-card-container">
+                <div class="wallet-top-row">
+                    <span class="wallet-coin-icon">👛</span>
+                    <span class="wallet-currency">৳</span>
+                    <span id="user-balance" class="wallet-digits">81.39</span>
+                    <button id="btn-refresh-balance" class="btn-refresh-icon" onclick="lotteryApp.refreshBalance()" data-title-bn="ব্যালেন্স রিফ্রেশ" data-title-en="Refresh Balance" title="ব্যালেন্স রিফ্রেশ">🔄</button>
+                </div>
+                <div class="wallet-sub-label" data-bn="ওয়ালেট ব্যালেন্স" data-en="Wallet balance">ওয়ালেট ব্যালেন্স</div>
+                <div class="wallet-actions-row">
+                    <button id="btn-withdraw" class="btn-wallet-action btn-withdraw-red" onclick="lotteryApp.handleWithdraw()" data-bn="উত্তোলন" data-en="Withdraw" data-title-bn="উত্তোলন" data-title-en="Withdraw" title="উত্তোলন">
+                        উত্তোলন
+                    </button>
+                    <button id="btn-recharge" class="btn-wallet-action btn-recharge-green" onclick="lotteryApp.handleRecharge()" data-bn="রিচার্জ" data-en="Deposit" data-title-bn="রিচার্জ" data-title-en="Deposit" title="রিচার্জ">
+                        রিচার্জ
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIP LEVEL UPGRADE NOTICE BANNER IN GAME VIEW -->
+            <div id="vip-upgrade-notice-game" class="vip-notice-card vip-notice-arena hidden" role="button" tabindex="0" onclick="lotteryApp.goToVipUpgrade()">
+                <div class="vip-notice-head">
+                    <span class="vip-notice-icon">👑</span>
+                    <div class="vip-notice-title-wrap">
+                        <div class="vip-notice-title" data-bn="VIP লেভেল আপগ্রেড নোটিশ" data-en="VIP Level Upgrade Notice">VIP লেভেল আপগ্রেড নোটিশ</div>
+                        <div class="vip-notice-sub" data-bn="ব্যালেন্স ৳২৫০ সীমায় — খেলা চালিয়ে যেতে VIP আপগ্রেড করুন" data-en="Balance at ৳250 limit — Upgrade VIP to keep playing">ব্যালেন্স ৳২৫০ সীমায় — খেলা চালিয়ে যেতে VIP আপগ্রেড করুন</div>
+                    </div>
+                </div>
+                <div class="vip-notice-cta" data-bn="👑 ট্যাপ করে সরাসরি VIP লেভেলে যান ➔" data-en="👑 Tap to Go Directly to VIP Levels ➔">👑 ট্যাপ করে সরাসরি VIP লেভেলে যান ➔</div>
+            </div>
+
+            <!-- ANNOUNCEMENT NOTIFICATION MARQUEE (Video 00:30) -->
+            <div class="lottery-marquee-card">
+                <span class="marquee-speaker">📢</span>
+                <div class="marquee-text-wrap">
+                    <div class="marquee-text" data-bn="MBBH অফিসিয়াল লটারি প্ল্যাটফর্মে স্বাগতম! দ্রুত ডিপোজিট ও উত্তোলনের সুবিধা • ১০০% নিরাপদ ও স্বচ্ছ লটারি সিস্টেম!" data-en="Welcome to MBBH Official Lottery Platform! Fast deposit & withdrawal • 100% safe & transparent lottery system!">
+                        MBBH অফিসিয়াল লটারি প্ল্যাটফর্মে স্বাগতম! দ্রুত ডিপোজিট ও উত্তোলনের সুবিধা • ১০০% নিরাপদ ও স্বচ্ছ লটারি সিস্টেম!
+                    </div>
+                </div>
+                <button class="btn-marquee-more" onclick="lotteryApp.showNoticeModal()" data-bn="আরও >" data-en="Detail">আরও &gt;</button>
+            </div>
+
+            <!-- 4 TIME DURATION TABS (WinGo 30s/1m/3m/5m) -->
+            <div id="market-tabs" class="market-tabs-row">
+                <!-- Injected dynamically based on active game -->
+            </div>
+
+            <!-- GOLDEN WINGO STAGE BANNER WITH 5 IN-SYNC BALLS (Video 00:45 - 01:05) -->
+            <div class="wingo-stage-banner">
+                <div class="stage-col-left">
+                    <div class="stage-how-to-play" onclick="lotteryApp.showRulesModal()">
+                        <span class="doc-icon">📑</span>
+                        <span data-bn="কিভাবে খেলতে হবে" data-en="How to play">কিভাবে খেলতে হবে</span>
+                    </div>
+                    <div id="stage-active-market-title" class="stage-market-title">WinGo 30sec</div>
+                    <!-- 5 REAL-TIME MATCHING BALLS (100% IN SYNC WITH TABLE BELOW) -->
+                    <div id="stage-five-balls" class="stage-five-balls">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+                <div class="stage-col-right">
+                    <div class="stage-countdown-title" data-bn="অবশিষ্ট ক্রয়ের সময়" data-en="Time remaining">অবশিষ্ট ক্রয়ের সময়</div>
+                    <div class="stage-timer-boxes">
+                        <span id="timer-box-0" class="time-digit-box">0</span>
+                        <span id="timer-box-1" class="time-digit-box">0</span>
+                        <span class="time-colon">:</span>
+                        <span id="timer-box-2" class="time-digit-box">2</span>
+                        <span id="timer-box-3" class="time-digit-box">7</span>
+                    </div>
+                    <div class="stage-period-row">
+                        <span id="current-period-num" class="stage-period-digits">20261105100051684</span>
+                        <button class="stage-period-btn" onclick="lotteryApp.showRulesModal()" data-title-bn="নিয়মাবলী" data-title-en="Rules" title="নিয়মাবলী">📝</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DYNAMIC GAME ARENA CONTENT (WINGO BETTING BOARD) -->
+            <div id="game-arena-content" class="game-arena-content">
+                <!-- Dynamically loaded with Color Buttons, Scalloped Balls 0-9, Random & Big/Small -->
+            </div>
+
+            <!-- 5-SECOND GIANT FLIP-CARD COUNTDOWN LOCKOUT OVERLAY (Video 01:00 - 01:05) -->
+            <div id="lockout-overlay" class="lockout-overlay hidden">
+                <div class="lockout-flip-card-modal">
+                    <div class="lockout-cards-row">
+                        <div id="flip-digit-1" class="giant-flip-card">0</div>
+                        <div id="flip-digit-2" class="giant-flip-card">5</div>
+                    </div>
+                    <div class="lockout-sub-message" data-bn="লটারি ড্র চলছে... বাজি সাময়িক বন্ধ" data-en="Drawing in progress... Betting paused">লটারি ড্র চলছে... বাজি সাময়িক বন্ধ</div>
+                </div>
+            </div>
+
+            <!-- BOTTOM TABS: GAME RECORD, TREND CHART, MY RECORD -->
+            <section class="records-tabs-section">
+                <div class="tab-headers-row">
+                    <button id="tab-btn-game" class="record-tab-btn active" onclick="lotteryApp.switchRecordTab('game')" data-bn="খেলা রেকর্ড" data-en="Game history">
+                        খেলা রেকর্ড
+                    </button>
+                    <button id="tab-btn-trend" class="record-tab-btn" onclick="lotteryApp.switchRecordTab('trend')" data-bn="চার্ট প্রবণতা" data-en="Chart">
+                        চার্ট প্রবণতা
+                    </button>
+                    <button id="tab-btn-my" class="record-tab-btn" onclick="lotteryApp.switchRecordTab('my')" data-bn="আমার রেকর্ড" data-en="My history">
+                        আমার রেকর্ড
+                    </button>
+                </div>
+
+                <div class="tab-content-area">
+                    <!-- TAB 1: GAME RECORD TABLE (10 ROWS WITH PAGINATION) -->
+                    <div id="record-content-game" class="record-pane active">
+                        <div class="table-responsive">
+                            <table class="record-table">
+                                <thead id="game-records-thead">
+                                    <tr>
+                                        <th>সমস্যা</th>
+                                        <th>সংখ্যা</th>
+                                        <th>আকার</th>
+                                        <th>রঙ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="game-records-tbody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- PAGINATION CONTROLS (< [ 1 / 50 ] >) -->
+                        <div class="table-pagination">
+                            <button id="btn-page-prev" class="btn-page-nav" onclick="lotteryApp.prevPage()" data-title-bn="পূর্ববর্তী পৃষ্ঠা" data-title-en="Previous page" title="পূর্ববর্তী পৃষ্ঠা">❮</button>
+                            <div class="page-indicator">
+                                <span id="current-page-num">1</span>/<span id="total-page-num">50</span>
+                            </div>
+                            <button id="btn-page-next" class="btn-page-nav" onclick="lotteryApp.nextPage()" data-title-bn="পরবর্তী পৃষ্ঠা" data-title-en="Next page" title="পরবর্তী পৃষ্ঠা">❯</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: CHART TREND (EXACT VIDEO 02:27 - 02:38 MATCH) -->
+                    <div id="record-content-trend" class="record-pane">
+                        <!-- 5D SPECIFIC TREND POSITION TABS (A, B, C, D, E) -->
+                        <div id="fd-trend-tabs-bar" class="fd-trend-pos-tabs" style="display: none;"></div>
+
+                        <div class="trend-stats-card">
+                            <div class="trend-stats-header">
+                                <span class="trend-stats-title" data-bn="পরিসংখ্যান" data-en="Statistic">পরিসংখ্যান</span>
+                                <span class="trend-stats-sub" data-bn="গত ১০০ পিরিয়ড" data-en="(last 100 Periods)">গত ১০০ পিরিয়ড</span>
+                            </div>
+                            <div class="trend-stats-table-wrap">
+                                <table class="trend-stats-table" id="trend-stats-table">
+                                    <!-- Injected via JS -->
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TREND CHART WITH CONNECTING SVG LINE -->
+                        <div class="trend-grid-wrapper" id="trend-grid-wrapper">
+                            <div class="trend-table-container">
+                                <table class="trend-rows-table" id="trend-rows-table">
+                                    <!-- Injected via JS with Period, 0-9 digits and B/S -->
+                                </table>
+                                <svg class="trend-connecting-svg" id="trend-connecting-svg"></svg>
+                            </div>
+                        </div>
+
+                        <div class="table-pagination">
+                            <button class="btn-page-nav" onclick="lotteryApp.prevTrendPage()" data-title-bn="পূর্ববর্তী" data-title-en="Previous" title="পূর্ববর্তী">❮</button>
+                            <div class="page-indicator">
+                                <span id="trend-page-num">1</span>/<span id="trend-total-page">50</span>
+                            </div>
+                            <button class="btn-page-nav" onclick="lotteryApp.nextTrendPage()" data-title-bn="পরবর্তী" data-title-en="Next" title="পরবর্তী">❯</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: MY RECORD (USER BETS - EXACT VIDEO 02:45 MATCH) -->
+                    <div id="record-content-my" class="record-pane">
+                        <div id="my-bets-list" class="my-bets-list">
+                            <!-- Populated via JS -->
+                        </div>
+                        <div class="table-pagination my-record-pagination" id="my-record-pagination">
+                            <button id="btn-my-page-prev" class="btn-page-nav" onclick="lotteryApp.prevMyPage()" data-title-bn="পূর্ববর্তী" data-title-en="Previous" title="পূর্ববর্তী">❮</button>
+                            <div class="page-indicator">
+                                <span id="my-current-page-num">1</span> / <span id="my-total-page-num">1</span>
+                            </div>
+                            <button id="btn-my-page-next" class="btn-page-nav" onclick="lotteryApp.nextMyPage()" data-title-bn="পরবর্তী" data-title-en="Next" title="পরবর্তী">❯</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- BETTING BOTTOM SHEET MODAL (DYNAMIC THEMING ACCORDING TO SELECTION) -->
+        <div id="bet-modal-backdrop" class="modal-backdrop hidden" onclick="lotteryApp.closeBetModal()"></div>
+        <div id="bet-bottom-sheet" class="bottom-sheet theme-orange hidden">
+            <!-- TOP CURVED THEMED BANNER (VIDEO MATCH) -->
+            <div class="sheet-top-banner">
+                <div class="sheet-banner-content">
+                    <div class="sheet-banner-gamename" id="modal-banner-gamename">WinGo 3 Min</div>
+                    <div class="sheet-banner-selection-pill" id="modal-target-title">পছন্দ করা বড়</div>
+                </div>
+                <button class="btn-sheet-close" onclick="lotteryApp.closeBetModal()" data-title-bn="বন্ধ করুন" data-title-en="Close" title="বন্ধ করুন">✕</button>
+            </div>
+
+            <div class="sheet-body">
+                <!-- BALANCE & CONTRACT ROW -->
+                <div class="sheet-meta-row">
+                    <span class="sheet-meta-label" data-bn="চুক্তি টাকা" data-en="Balance">চুক্তি টাকা</span>
+                    <span class="sheet-wallet-balance"><span data-bn="ব্যালেন্স:" data-en="Wallet:">ব্যালেন্স:</span> ৳ <span id="sheet-user-balance">81.39</span></span>
+                </div>
+                <div class="preset-chips-row">
+                    <button class="preset-chip active" data-amt="1" onclick="lotteryApp.setBaseBet(1)">1</button>
+                    <button class="preset-chip" data-amt="10" onclick="lotteryApp.setBaseBet(10)">10</button>
+                    <button class="preset-chip" data-amt="100" onclick="lotteryApp.setBaseBet(100)">100</button>
+                    <button class="preset-chip" data-amt="1000" onclick="lotteryApp.setBaseBet(1000)">1000</button>
+                </div>
+
+                <!-- QUANTITY STEPPER -->
+                <div class="sheet-meta-row">
+                    <span class="sheet-meta-label" data-bn="সংখ্যা" data-en="Quantity">সংখ্যা</span>
+                    <span class="sheet-odds-display" id="modal-target-odds">২.০০X পেআউট</span>
+                </div>
+                <div class="stepper-row">
+                    <button class="btn-step" onclick="lotteryApp.stepQuantity(-1)">-</button>
+                    <input type="number" id="bet-quantity-input" class="input-step-val" value="1" min="1" max="1000" onchange="lotteryApp.onQuantityInput(this.value)">
+                    <button class="btn-step" onclick="lotteryApp.stepQuantity(1)">+</button>
+                </div>
+
+                <!-- MULTIPLIER CHIPS -->
+                <div class="multiplier-chips-row">
+                    <button class="mult-chip active" data-mult="1" onclick="lotteryApp.setMultiplier(1)">X1</button>
+                    <button class="mult-chip" data-mult="5" onclick="lotteryApp.setMultiplier(5)">X5</button>
+                    <button class="mult-chip" data-mult="10" onclick="lotteryApp.setMultiplier(10)">X10</button>
+                    <button class="mult-chip" data-mult="20" onclick="lotteryApp.setMultiplier(20)">X20</button>
+                    <button class="mult-chip" data-mult="50" onclick="lotteryApp.setMultiplier(50)">X50</button>
+                    <button class="mult-chip" data-mult="100" onclick="lotteryApp.setMultiplier(100)">X100</button>
+                </div>
+
+                <!-- AGREEMENT CHECKBOX (আমি রাজি প্রাক-বিক্রয় নিয়ম) -->
+                <div class="sheet-agree-row">
+                    <label class="agree-label-wrap">
+                        <input type="checkbox" id="sheet-agree-check" checked class="agree-checkbox">
+                        <span class="agree-custom-box">✓</span>
+                        <span class="agree-text" data-bn="আমি রাজি" data-en="I agree">আমি রাজি</span>
+                    </label>
+                    <span class="agree-rules-link" onclick="lotteryApp.showRulesModal()" data-bn="প্রাক-বিক্রয় নিয়ম" data-en="《Pre-sale rules》">প্রাক-বিক্রয় নিয়ম</span>
+                </div>
+
+                <!-- ACTION BUTTONS: বাতিল করুন & মোট বাজি ৳ ১.০০ -->
+                <div class="sheet-action-row">
+                    <button class="btn-sheet-cancel" onclick="lotteryApp.closeBetModal()" data-bn="বাতিল করুন" data-en="Cancel">বাতিল করুন</button>
+                    <button id="btn-confirm-bet" class="btn-sheet-confirm" onclick="lotteryApp.submitBet()">
+                        <span data-bn="মোট বাজি ৳" data-en="Total amount ৳">মোট বাজি ৳</span> <span id="btn-confirm-amt">1.00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIN MODAL (JACKPOT HIT - EXACT SCREENSHOT 822bb7e7 MATCH) -->
+        <div id="win-modal" class="win-modal-backdrop hidden">
+            <div class="win-modal-wrapper">
+                <div class="win-dialog">
+                    <div class="win-confetti-wrap" id="confetti-container"></div>
+                    <!-- GOLDEN WINGED ROCKET CREST -->
+                    <div class="win-crest-header">
+                        <div class="winged-rocket-badge gold-crest">
+                            <span class="wing-left"></span>
+                            <div class="rocket-circle">
+                                <span class="rocket-icon">🚀</span>
+                            </div>
+                            <span class="wing-right"></span>
+                        </div>
+                    </div>
+                    <div class="win-title-ribbon">
+                        <span class="burst-left">\\</span>
+                        <span class="ribbon-text" data-bn="জ্যাকপট আঘাত" data-en="Congratulations">জ্যাকপট আঘাত</span>
+                        <span class="burst-right">//</span>
+                    </div>
+
+                    <!-- OUTCOME PILLS ROW -->
+                    <div class="win-outcome-pills-row">
+                        <span class="outcome-label" data-bn="লটারির ফলাফল" data-en="Lottery results">লটারির ফলাফল</span>
+                        <span id="win-pill-color" class="res-pill pill-red">Red</span>
+                        <span id="win-pill-num" class="res-pill pill-num">4</span>
+                        <span id="win-pill-size" class="res-pill pill-size">ছোট</span>
+                    </div>
+                    
+                    <!-- WHITE SCROLLED PAPER TICKET -->
+                    <div class="win-bonus-card">
+                        <div class="bonus-label" data-bn="বোনাস" data-en="Bonus">বোনাস</div>
+                        <div class="bonus-amount-row">
+                            <span class="bonus-currency">৳</span>
+                            <span id="win-amount-display" class="bonus-digits">1.96</span>
+                        </div>
+                        <div class="bonus-issue-info">
+                            <div id="win-market-label">সমস্যা: WinGo 30sec</div>
+                            <div id="win-period-digits">20261104100052461</div>
+                        </div>
+                    </div>
+
+                    <!-- AUTO-CLOSE CHECKBOX (3s স্বয়ংক্রিয় বন্ধ) -->
+                    <div class="auto-close-row">
+                        <span class="check-icon">✓</span>
+                        <span class="auto-close-label"><span id="win-timer-val">3</span>s <span data-bn="স্বয়ংক্রিয় বন্ধ" data-en="auto close">স্বয়ংক্রিয় বন্ধ</span></span>
+                    </div>
+                </div>
+                <button class="modal-close-circle-btn" onclick="lotteryApp.closeWinModal()" data-title-bn="বন্ধ করুন" data-title-en="Close" title="বন্ধ করুন">✕</button>
+            </div>
+        </div>
+
+        <!-- LOSS MODAL (EXACT SCREENSHOT 9b97666c MATCH) -->
+        <div id="loss-modal" class="loss-modal-backdrop hidden">
+            <div class="loss-modal-wrapper">
+                <div class="loss-dialog">
+                    <!-- SILVER/BLUE WINGED ROCKET CREST -->
+                    <div class="loss-crest-header">
+                        <div class="winged-rocket-badge silver-crest">
+                            <span class="wing-left silver-wing"></span>
+                            <div class="rocket-circle silver-circle">
+                                <span class="rocket-icon">🚀</span>
+                            </div>
+                            <span class="wing-right silver-wing"></span>
+                        </div>
+                    </div>
+                    <div class="loss-title-ribbon" data-bn="দুর্ভাগ্যবশত" data-en="Sorry">দুর্ভাগ্যবশত</div>
+                    
+                    <!-- OUTCOME PILLS ROW -->
+                    <div class="loss-outcome-pills-row">
+                        <span class="outcome-label" data-bn="লটারির ফলাফল" data-en="Lottery results">লটারির ফলাফল</span>
+                        <span id="loss-pill-color" class="res-pill pill-red-violet">Red Violet</span>
+                        <span id="loss-pill-num" class="res-pill pill-num-violet">0</span>
+                        <span id="loss-pill-size" class="res-pill pill-size-blue">ছোট</span>
+                    </div>
+
+                    <!-- WHITE SCROLLED PAPER TICKET -->
+                    <div class="loss-ticket-card">
+                        <div class="loss-title-huge" data-bn="জিতেনি" data-en="Lose">জিতেনি</div>
+                        <div class="bonus-issue-info">
+                            <div id="loss-market-label">সমস্যা: WinGo 30sec</div>
+                            <div id="loss-period-digits">20261104100052459</div>
+                        </div>
+                    </div>
+
+                    <!-- AUTO-CLOSE CHECKBOX (3s স্বয়ংক্রিয় বন্ধ) -->
+                    <div class="auto-close-row">
+                        <span class="check-icon check-silver">✓</span>
+                        <span class="auto-close-label"><span id="loss-timer-val">3</span>s <span data-bn="স্বয়ংক্রিয় বন্ধ" data-en="auto close">স্বয়ংক্রিয় বন্ধ</span></span>
+                    </div>
+                </div>
+                <button class="modal-close-circle-btn" onclick="lotteryApp.closeLossModal()" data-title-bn="বন্ধ করুন" data-title-en="Close" title="বন্ধ করুন">✕</button>
+            </div>
+        </div>
+
+        <!-- VIP UPGRADE NOTICE MODAL (BLOCKS INTERNSHIP ACCOUNTS AT >= ৳245 / ৳250 CAP) -->
+        <div id="vip-upgrade-modal" class="vip-modal-backdrop hidden">
+            <div class="vip-modal-wrapper">
+                <div class="vip-modal-card" role="button" tabindex="0" onclick="lotteryApp.goToVipUpgrade()">
+                    <div class="vip-modal-crown">👑</div>
+                    <h2 class="vip-modal-heading" data-bn="VIP লেভেল আপগ্রেড নোটিশ" data-en="VIP Level Upgrade Notice">VIP লেভেল আপগ্রেড নোটিশ</h2>
+                    <div class="vip-modal-pill" data-bn="ফ্রি ইন্টার্নশিপ লটারি সীমা পূর্ণ (৳২৫০)" data-en="Free Internship Limit Reached (৳250)">ফ্রি ইন্টার্নশিপ লটারি সীমা পূর্ণ (৳২৫০)</div>
+                    <div class="vip-modal-balance-box">
+                        <span data-bn="বর্তমান ব্যালেন্স:" data-en="Current Balance:">বর্তমান ব্যালেন্স:</span>
+                        <strong id="vip-modal-balance">৳ 250.00</strong>
+                    </div>
+                    <p class="vip-modal-message" data-bn="আপনি এখনো কোনো VIP লেভেল ক্রয় করেননি (Free Internship G0)। ইন্টার্নশিপ অবস্থায় লটারি খেলার সর্বোচ্চ ব্যালেন্স সীমা ৳২৫০। এই সীমায় পৌঁছানোর পর আর লটারি খেলা যাবে না। খেলা চালিয়ে যেতে ও ৳৩৫০+ উত্তোলন করতে এখনই ট্যাপ করে VIP লেভেল (G1–M3) আপগ্রেড করুন।" data-en="You have not activated a VIP level yet (Free Internship G0). Internship accounts cannot continue playing lottery once balance reaches or nears ৳250. Tap here to go directly to VIP levels (G1–M3) to unlock unlimited lottery play & ৳350+ withdrawals.">
+                        আপনি এখনো কোনো VIP লেভেল ক্রয় করেননি (Free Internship G0)। ইন্টার্নশিপ অবস্থায় লটারি খেলার সর্বোচ্চ ব্যালেন্স সীমা ৳২৫০। এই সীমায় পৌঁছানোর পর আর লটারি খেলা যাবে না। খেলা চালিয়ে যেতে ও ৳৩৫০+ উত্তোলন করতে এখনই ট্যাপ করে VIP লেভেল (G1–M3) আপগ্রেড করুন।
+                    </p>
+                    <div class="vip-modal-cta-btn" data-bn="👑 ট্যাপ করে এখনই VIP লেভেলে যান ➔" data-en="👑 Tap to Upgrade VIP Level Now ➔">👑 ট্যাপ করে এখনই VIP লেভেলে যান ➔</div>
+                </div>
+                <button type="button" class="modal-close-circle-btn" onclick="event.stopPropagation(); lotteryApp.closeVipUpgradeModal()" data-title-bn="বন্ধ করুন" data-title-en="Close" title="বন্ধ করুন">✕</button>
+            </div>
+        </div>
+
+        <!-- NOTICE / ANNOUNCEMENT MODAL ("অবহিত" / Video 00:40) -->
+        <div id="notice-modal" class="notice-modal-backdrop hidden">
+            <div class="notice-dialog">
+                <div class="notice-header">
+                    <button class="btn-notice-back" onclick="lotteryApp.closeNoticeModal()">❮</button>
+                    <span class="notice-title" data-bn="অবহিত" data-en="Notification">অবহিত</span>
+                </div>
+                <div class="notice-tabs-row">
+                    <button class="notice-tab-btn active" data-bn="অবহিত" data-en="Notice">অবহিত</button>
+                    <button class="notice-tab-btn" data-bn="তথ্য" data-en="Information">তথ্য</button>
+                </div>
+                <div class="notice-body">
+                    <div class="notice-empty-scroll">
+                        <svg width="72" height="72" viewBox="0 0 100 100" fill="none">
+                            <rect x="25" y="15" width="50" height="70" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+                            <line x1="35" y1="30" x2="65" y2="30" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="35" y1="42" x2="65" y2="42" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="35" y1="54" x2="55" y2="54" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <p class="notice-empty-text" data-bn="কোন নতুন তথ্য নেই" data-en="No data">কোন নতুন তথ্য নেই</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RULES MODAL -->
+        <div id="rules-modal" class="rules-modal-backdrop hidden">
+            <div class="rules-dialog">
+                <div class="rules-header">
+                    <h3 id="rules-title" data-bn="📜 লটারি নিয়মাবলী" data-en="📜 Lottery Rules">📜 লটারি নিয়মাবলী</h3>
+                    <button class="btn-close-rules" onclick="lotteryApp.closeRulesModal()">✕</button>
+                </div>
+                <div class="rules-body" id="rules-body-content">
+                    <!-- Injected via JS -->
+                </div>
+                <div class="rules-footer">
+                    <button class="btn-primary-rules" onclick="lotteryApp.closeRulesModal()" data-bn="বুঝেছি" data-en="Got it">বুঝেছি</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST MESSAGE -->
+        <div id="app-toast" class="app-toast hidden"></div>
+    </div>
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="audio-click" preload="auto" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+    
+    <script src="app.js"></script>
+</body>
+</html>
